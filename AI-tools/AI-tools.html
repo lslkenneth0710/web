@@ -1,326 +1,625 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-HK">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 人工智能工具箱 | 實用 AI 軟件與工具指南</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-            --accent-color: #38bdf8;
-            --accent-hover: #0284c7;
-            --border-color: #334155;
-            --tag-bg: rgba(56, 189, 248, 0.1);
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI 人工智能工具箱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('ai-tools-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#eef1ec; --bg2:#e3e9e2; --panel:#fbfcf9; --panel2:#ffffff;
+  --ink:#17211c; --muted:#5d6d63; --line:#d5ddd3;
+  --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#d9efe9;
+  --amber:#b45309; --amber-soft:#fdeeda;
+  --shadow:0 18px 40px rgba(23,45,36,.10);
+  --shadow-sm:0 4px 16px rgba(23,45,36,.08);
+  --radius:20px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1210; --bg2:#101915; --panel:#141e1a; --panel2:#18241f;
+    --ink:#edf3ee; --muted:#9db0a4; --line:#2a3a32;
+    --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123a34;
+    --amber:#fbbf24; --amber-soft:#3a2c10;
+    --shadow:0 18px 44px rgba(0,0,0,.42);
+    --shadow-sm:0 4px 16px rgba(0,0,0,.32);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1210; --bg2:#101915; --panel:#141e1a; --panel2:#18241f;
+  --ink:#edf3ee; --muted:#9db0a4; --line:#2a3a32;
+  --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123a34;
+  --amber:#fbbf24; --amber-soft:#3a2c10;
+  --shadow:0 18px 44px rgba(0,0,0,.42);
+  --shadow-sm:0 4px 16px rgba(0,0,0,.32);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;
+  background:
+    radial-gradient(900px 480px at 105% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    radial-gradient(700px 420px at -10% 110%, color-mix(in srgb, var(--amber) 13%, transparent), transparent 60%),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px;border-radius:8px}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+.shell{max-width:1280px;margin:0 auto;padding:28px 22px 56px;display:grid;grid-template-columns:292px minmax(0,1fr);gap:30px;align-items:start}
 
-        body {
-            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 40px 20px;
-        }
+/* ---------- sidebar ---------- */
+.side{position:sticky;top:22px;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:24px 20px 20px;box-shadow:var(--shadow)}
+.greet{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.55rem;line-height:1.25;margin:0}
+.greet .who{color:var(--accent)}
+.clockrow{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.clock{font-size:1.9rem;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1}
+.clock small{font-size:.95rem;color:var(--muted);font-weight:700}
+.dateline{color:var(--muted);font-size:.88rem;font-weight:500}
+.side h3{font-size:.8rem;letter-spacing:.14em;color:var(--muted);margin:24px 0 10px;font-weight:900}
+.searchbox{position:relative;margin-top:20px}
+.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
+.searchbox input{
+  width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel2);
+  padding:10px 62px 10px 42px;font-size:1rem;
+}
+.searchbox input::placeholder{color:var(--muted)}
+.searchbox input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+kbd{
+  font-family:inherit;font-size:.72rem;font-weight:700;color:var(--muted);
+  border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:var(--panel);
+}
+.searchbox kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+.cats{display:flex;flex-direction:column;gap:6px}
+.cat{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;
+  border:1px solid transparent;background:transparent;border-radius:13px;padding:9px 12px;font-weight:700;font-size:.96rem;
+}
+.cat .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.cat .n{margin-left:auto;font-size:.8rem;color:var(--muted);background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
+.cat:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.cat[aria-pressed="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.cat[aria-pressed="true"] .n{color:var(--ink)}
+.recent-list{display:flex;flex-direction:column;gap:6px}
+.recent-empty{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0}
+.recent-item{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:8px 12px;font-weight:700;font-size:.92rem;
+}
+.recent-item:hover{border-color:var(--accent)}
+.recent-item .rdot{width:9px;height:9px;border-radius:50%;flex:none}
+.recent-item .when{margin-left:auto;color:var(--muted);font-size:.76rem;font-weight:500;flex:none}
+.side-foot{margin-top:24px;padding-top:16px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:12px}
+.theme-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;width:100%;
+  border:1.5px solid var(--line);background:var(--panel2);border-radius:14px;font-weight:900;
+}
+.theme-btn:hover{border-color:var(--accent)}
+.theme-btn svg{width:19px;height:19px}
+.hint{color:var(--muted);font-size:.8rem;line-height:1.7;margin:0}
+.hint kbd{margin:0 1px}
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+/* ---------- main ---------- */
+.hero{padding:8px 2px 4px}
+.hero .kicker{color:var(--accent);font-weight:900;letter-spacing:.22em;font-size:.78rem;margin:0 0 10px}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.18;margin:0}
+.hero h1 em{font-style:normal;color:var(--accent);box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--amber) 38%,transparent)}
+.hero p{color:var(--muted);font-size:1.02rem;line-height:1.7;margin:14px 0 0;max-width:38em}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.result-count{font-weight:900;font-size:.95rem}
+.result-count span{color:var(--accent)}
+.toolbar .spacer{flex:1}
+.fav-toggle{
+  display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 15px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--panel);font-weight:800;font-size:.92rem;
+}
+.fav-toggle svg{width:17px;height:17px;color:var(--amber)}
+.fav-toggle[aria-pressed="true"]{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 55%,transparent)}
+.sort-wrap{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;font-weight:700}
+.sort-wrap select{min-height:42px;border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 12px;font-weight:800}
 
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:20px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.cover{position:relative;height:132px;overflow:hidden;flex:none}
+.cover::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.28) 1.4px,transparent 1.5px);
+  background-size:18px 18px;opacity:.5;
+}
+.cover::after{
+  content:"";position:absolute;width:210px;height:210px;border-radius:50%;
+  border:26px solid rgba(255,255,255,.14);right:-72px;top:-104px;
+}
+.cover .big-icon{position:absolute;left:20px;bottom:16px;width:58px;height:58px;color:#fff;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}
+.cover .big-icon svg{width:100%;height:100%}
+.cover .chip{
+  position:absolute;left:16px;top:14px;z-index:2;background:rgba(10,18,15,.55);color:#fff;backdrop-filter:blur(5px);
+  font-size:.78rem;font-weight:800;border-radius:999px;padding:4px 11px;letter-spacing:.04em;
+}
+.cover .num{
+  position:absolute;right:16px;bottom:12px;z-index:2;color:rgba(255,255,255,.92);
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.5rem;line-height:1;
+  text-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+.cover .num small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-align:right;opacity:.85;margin-top:3px}
+.fav-btn{
+  position:absolute;right:12px;top:10px;z-index:3;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.45);background:rgba(10,18,15,.42);backdrop-filter:blur(5px);
+  display:grid;place-items:center;color:#fff;padding:0;
+}
+.fav-btn svg{width:20px;height:20px}
+.fav-btn[aria-pressed="true"]{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.fav-btn:hover{transform:scale(1.08)}
+.card-body{padding:18px 18px 16px;display:flex;flex-direction:column;flex:1}
+.card-body h2{font-size:1.16rem;font-weight:900;line-height:1.4;margin:0 0 8px}
+.card-body p{color:var(--muted);font-size:.93rem;line-height:1.68;margin:0;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:.74rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.last-used{font-size:.78rem;color:var(--amber);font-weight:800;margin-top:10px;display:none}
+.card.used .last-used{display:block}
+.actions{display:flex;gap:9px;margin-top:16px}
+.open-btn{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:900;border-radius:13px;padding:10px 14px;
+}
+.open-btn:hover{filter:brightness(1.07)}
+.open-btn svg{width:17px;height:17px;flex:none}
+.copy-btn{
+  min-height:48px;padding:10px 15px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--panel2);font-weight:800;display:inline-flex;align-items:center;gap:6px;
+}
+.copy-btn svg{width:16px;height:16px}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
 
-        header .subtitle {
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-            color: var(--accent-color);
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
+.empty{
+  border:1.5px dashed var(--line);border-radius:var(--radius);padding:52px 24px;text-align:center;background:var(--panel);
+}
+.empty .face{font-size:2.4rem;line-height:1}
+.empty h2{font-family:"Noto Serif TC",serif;margin:14px 0 6px;font-size:1.3rem}
+.empty p{color:var(--muted);margin:0 0 18px;line-height:1.7}
+.empty button{min-height:46px;padding:10px 22px;border:none;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-weight:900}
+[hidden]{display:none !important}
 
-        header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: #ffffff;
-        }
+footer{margin-top:34px;color:var(--muted);font-size:.84rem;line-height:1.8;border-top:1px solid var(--line);padding-top:18px}
+footer strong{color:var(--ink)}
 
-        header p {
-            color: var(--text-sub);
-            font-size: 1.1rem;
-        }
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:50;
+  background:var(--ink);color:var(--bg);font-weight:800;font-size:.92rem;
+  border-radius:999px;padding:12px 20px;box-shadow:var(--shadow);transition:opacity .22s ease,transform .22s ease;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-        main {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 30px;
-        }
-
-        article {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        article:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        .card-image {
-            position: relative;
-            height: 200px;
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        article:hover .card-image img {
-            transform: scale(1.05);
-        }
-
-        .card-tag {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(4px);
-            color: var(--accent-color);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid var(--border-color);
-        }
-
-        .card-content {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .card-content h2 {
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-            color: #ffffff;
-        }
-
-        .card-content p {
-            color: var(--text-sub);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .card-action a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            padding: 10px 16px;
-            background-color: var(--accent-color);
-            color: #0f172a;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: background-color 0.2s ease;
-        }
-
-        .card-action a:hover {
-            background-color: var(--accent-hover);
-            color: #ffffff;
-        }
-
-        footer {
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            color: var(--text-sub);
-            font-size: 0.85rem;
-        }
-
-        footer p {
-            margin-bottom: 8px;
-        }
-
-        footer .prompt-info {
-            max-width: 800px;
-            margin: 15px auto 0;
-            background-color: rgba(255, 255, 255, 0.03);
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            color: #64748b;
-            text-align: left;
-            word-break: break-all;
-        }
-    </style>
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:20px;padding:18px 16px 48px}
+  .side{position:static;padding:20px 18px 16px}
+  .cats{flex-direction:row;flex-wrap:wrap}
+  .cat{width:auto;border:1.5px solid var(--line);background:var(--panel2);border-radius:999px;padding:8px 14px;min-height:42px}
+  .cat .n{margin-left:2px}
+  .side-grid{display:grid;grid-template-columns:1fr;gap:0}
+  .hint{display:none}
+  .searchbox kbd{display:none}
+  .searchbox input{padding-right:16px}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2rem}
+  .toolbar{gap:9px}
+  .sort-wrap{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;scroll-behavior:auto !important}
+  .card:hover,.fav-btn:hover{transform:none}
+}
+</style>
 </head>
 <body>
+<div class="shell">
 
-    <div class="container">
-        <header>
-            <div class="subtitle">AI TOOLS DIRECTORY</div>
-            <h1>人工智能工具精選集</h1>
-            <p>探索最新、最實用的 AI 軟件與工具，提升工作與創作效率</p>
-        </header>
-
-        <main>
-            <!-- 工具 1: 手帳管理系統 -->
-            <article>
-                <div class="card-image">
-                    <img src="https://cdn03.pinkoi.com/pinkoi.magz/BsAAmzA5/15407097252504.jpg" alt="手帳管理系統" loading="lazy">
-                    <div class="card-tag">手帳管理系統</div>
-                </div>
-                <div class="card-content">
-                    <h2>手帳管理系統</h2>
-                    <p>將「時間管理」、「目標拆解」與「資訊紀錄」結合的個人作業系統。它能幫你減少大腦的資訊過載，把雜亂的想法轉化為具體的行動。</p>
-                    <div class="card-action">
-                        <a href="https://script.google.com/macros/s/AKfycbzyNAQ5itAqBttqRq759qzm3ujNRB2-meOk5PTV-iJQ3co5b0CvfqawC4WygIIa660n/exec" target="_blank" rel="noopener noreferrer">
-                            <span>手帳管理系統</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 工具 2: 圖片生成html連結 -->
-            <article>
-                <div class="card-image">
-                    <img src="https://lh3.googleusercontent.com/d/1j96pVFhXV-Ram59Xp3-oRHeVEEYQ9ogV" alt="Midjourney" loading="lazy">
-                    <div class="card-tag">圖片生成html連結</div>
-                </div>
-                <div class="card-content">
-                    <h2>圖片生成html連結</h2>
-                    <p>圖片上載，生成一個可如html用我圖片連結。</p>
-                    <div class="card-action">
-                        <a href="https://script.google.com/macros/s/AKfycbyBfXSHQGhUxIGwfScKf6QgCQmgF15ZEXfOXKslliZpdX1SD7IsHP-qG-bLsy3wJLtYlw/exec" target="_blank" rel="noopener noreferrer">
-                            <span>圖片生成html連結</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 工具 3: OT加班紀錄系統 -->
-            <article>
-                <div class="card-image">
-                    <img src="https://images" alt="Claude" loading="lazy">
-                    <div class="card-tag">OT加班紀錄系統</div>
-                </div>
-                <div class="card-content">
-                    <h2>OT加班紀錄系統</h2>
-                    <p>OT加班紀錄系統。</p>
-                    <div class="card-action">
-                        <a href="https://script.google.com/macros/s/AKfycbyKuXUUCoEg7McwJI333vnofkBuDCsWO1BmoBukGB0PcmzKx7VBkJVdKarT6QDQqWB8/exec" target="_blank" rel="noopener noreferrer">
-                            <span>OT加班紀錄系統</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 工具 4: 記錄外賣購買連結 -->
-            <article>
-                <div class="card-image">
-                    <img src="https://images" alt="Runway" loading="lazy">
-                    <div class="card-tag">記錄外賣購買連結</div>
-                </div>
-                <div class="card-content">
-                    <h2>記錄外賣購買連結</h2>
-                    <p>。</p>
-                    <div class="card-action">
-                        <a href="https://script.google.com/macros/s/AKfycbyyu9-MLEuZE2Lf6ft9gFr43bcTBjYYjTrUzZVVEVWgEPpM4GknWnbRTT-dSJGKx5TTdg/exec" target="_blank" rel="noopener noreferrer">
-                            <span>記錄外賣購買連結</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 工具 5: GitHub Copilot -->
-            <article>
-                <div class="card-image">
-                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="GitHub Copilot" loading="lazy">
-                    <div class="card-tag">程式開發 · Coding</div>
-                </div>
-                <div class="card-content">
-                    <h2>GitHub Copilot</h2>
-                    <p>由 OpenAI 與 GitHub 合作推出的 AI 程式碼自動補全工具，無縫整合至 VS Code 等 IDE，顯著提升開發人員的寫碼效率。</p>
-                    <div class="card-action">
-                        <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer">
-                            <span>使用工具 (IDE Plug)</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 工具 6: NoteStudio Pro - 雲端筆記與附件系統 -->
-            <article>
-                <div class="card-image">
-                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop" alt="Suno AI" loading="lazy">
-                    <div class="card-tag">NoteStudio Pro - 雲端筆記與附件系統</div>
-                </div>
-                <div class="card-content">
-                    <h2>NoteStudio Pro - 雲端筆記與附件系統</h2>
-                    <p>NoteStudio Pro - 雲端筆記與附件系統。</p>
-                    <div class="card-action">
-                        <a href="https://script.google.com/macros/s/AKfycbyg_-yy5wY2Yj-BD6v-5PEP3oMQtGx27tGzyqz6Be8XIbISvWY7nh9FF2zomIYMg2Yb/exec" target="_blank" rel="noopener noreferrer">
-                            <span>NoteStudio Pro - 雲端筆記與附件系統</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 工具 7: tinyurl -->
-            <article>
-                <div class="card-image">
-                    <img src="https://deanlife.blog/wp-content/uploads/2021/05/Tinyurl%E9%A6%96%E9%A0%81%E9%99%A4%E4%BA%86%E5%8F%AF%E5%BF%AB%E9%80%9F%E7%B8%AE%E7%B6%B2%E5%9D%80%E9%82%84%E8%83%BD%E6%94%B9%E7%9F%AD%E7%B6%B2%E5%9D%80%E5%88%A5%E5%90%8D.png" alt="tinyurl" loading="lazy">
-                    <div class="card-tag">QR Code & 短網址</div>
-                </div>
-                <div class="card-content">
-                    <h2>QR Code & 短網址(tinyurl)</h2>
-                    <p>快速將長網址縮短，並在產生的同時免費取得對應的 QR Code。這個工具不需要註冊就能馬上使用。</p>
-                    <div class="card-action">
-                        <a href="https://script.google.com/macros/s/AKfycbwcy3duZqUBDoeD0VMxGGR9GbkXxF1ygyD74jB9kKYS3NOBQ3d-cJUbgfHP8juzNv7SWg/exec" target="_blank" rel="noopener noreferrer">
-                            <span>使用工具 (tinyurl)</span>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-        </main>
-
-        <footer>
-            <p>© 2026 AI Directory & Tools Showcase. All rights reserved.</p>
-            <p>V1.0.0 Updated</p>
-            <div class="prompt-info">
-                <strong>系統備註：</strong> 本頁面改編自原 Travel Logs 格式，將旅遊景點卡片轉化為 AI 人工智能工具推薦指南，採用深色模式（Dark Mode）風格，並優化了響應式網格（Grid）佈局。
-            </div>
-        </footer>
+  <aside class="side" aria-label="工具箱控制欄">
+    <p class="greet"><span id="greeting">你好</span>，<span class="who">佬大</span></p>
+    <div class="clockrow">
+      <span class="clock"><span id="clock">--:--</span><small id="clockSec">:--</small></span>
+      <span class="dateline" id="dateline">香港時間</span>
     </div>
 
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search" type="search" placeholder="搜尋工具…例如：筆記、QR、加班" aria-label="搜尋工具" autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </div>
+
+    <h3>分類</h3>
+    <nav class="cats" id="cats" aria-label="工具分類"></nav>
+
+    <h3>最近使用</h3>
+    <div class="recent-list" id="recentList"></div>
+
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色模式">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span id="themeLabel">深色模式</span>
+      </button>
+      <p class="hint">快速鍵：<kbd>/</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd> 搜尋 · <kbd>1</kbd>–<kbd>7</kbd> 直接開工具 · <kbd>Esc</kbd> 清除搜尋</p>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">AI TOOLS DIRECTORY</p>
+      <h1>今日想用<em>邊個工具</em>？</h1>
+      <p>七個常用工具放晒喺度：手帳、筆記、加班紀錄、外賣連結、圖片連結、QR 短網址同 GitHub Copilot。撳星收藏就會置頂，用過嘅會自動記喺「最近使用」。</p>
+    </section>
+
+    <div class="toolbar">
+      <span class="result-count" id="resultCount" role="status" aria-live="polite"></span>
+      <span class="spacer"></span>
+      <button class="fav-toggle" id="favToggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95Z"/></svg>
+        只睇收藏
+      </button>
+      <label class="sort-wrap">排序
+        <select id="sortSel" aria-label="排序方式">
+          <option value="fav">收藏置頂</option>
+          <option value="recent">最近使用</option>
+          <option value="name">名稱</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" hidden>
+      <div class="face" aria-hidden="true">🧭</div>
+      <h2>搵唔到呢個工具</h2>
+      <p id="emptyText">試下換個關鍵字，或者清除篩選睇返全部七個工具。</p>
+      <button type="button" id="clearBtn">清除搜尋同篩選</button>
+    </div>
+
+    <footer>
+      <strong>AI 人工智能工具箱</strong> · 共 7 個工具，撳「開啟工具」會喺新分頁打開，唔會離開呢頁。收藏同最近使用只記喺你部裝置嘅瀏覽器入面。
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var TOOLS = [
+  {
+    id:"planner", name:"手帳管理系統", cat:"工作效率", color:"#0f766e", color2:"#14b8a6",
+    desc:"將「時間管理」、「目標拆解」與「資訊紀錄」結合的個人作業系統。它能幫你減少大腦的資訊過載，把雜亂的想法轉化為具體的行動。",
+    tags:["時間管理","目標拆解","手帳","planner"],
+    url:"https://script.google.com/macros/s/AKfycbzyNAQ5itAqBttqRq759qzm3ujNRB2-meOk5PTV-iJQ3co5b0CvfqawC4WygIIa660n/exec",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="15" height="18" rx="2.5"/><path d="M9 3v18M12.5 8h4.5M12.5 12h4.5M12.5 16h3"/></svg>'
+  },
+  {
+    id:"imglink", name:"圖片生成html連結", cat:"開發創作", color:"#6d28d9", color2:"#a855f7",
+    desc:"上載圖片，即刻生成一條可放喺 HTML 入面用嘅圖片連結，方便貼入網頁、文件同各處分享，唔使再煩惱圖片寄存。",
+    tags:["圖片上載","HTML","圖片連結","image"],
+    url:"https://script.google.com/macros/s/AKfycbyBfXSHQGhUxIGwfScKf6QgCQmgF15ZEXfOXKslliZpdX1SD7IsHP-qG-bLsy3wJLtYlw/exec",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5.5 3 3L17 11l3 3.5"/></svg>'
+  },
+  {
+    id:"ot", name:"OT加班紀錄系統", cat:"紀錄管理", color:"#b45309", color2:"#f59e0b",
+    desc:"記錄加班日期、時數同備註，月底對數、申請補鐘一目了然，唔使再翻聊天記錄慢慢計。",
+    tags:["加班","OT","補鐘","工時"],
+    url:"https://script.google.com/macros/s/AKfycbyKuXUUCoEg7McwJI333vnofkBuDCsWO1BmoBukGB0PcmzKx7VBkJVdKarT6QDQqWB8/exec",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M9.5 2.5h5"/></svg>'
+  },
+  {
+    id:"takeaway", name:"記錄外賣購買連結", cat:"生活分享", color:"#be3455", color2:"#f4728b",
+    desc:"收藏常用嘅外賣同購買連結，肚餓嗰陣一撳即開落單，唔使逐個 App 慢慢搵返之前嗰間舖。",
+    tags:["外賣","購買連結","落單","food"],
+    url:"https://script.google.com/macros/s/AKfycbyyu9-MLEuZE2Lf6ft9gFr43bcTBjYYjTrUzZVVEVWgEPpM4GknWnbRTT-dSJGKx5TTdg/exec",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>'
+  },
+  {
+    id:"copilot", name:"GitHub Copilot", cat:"開發創作", color:"#1d4ed8", color2:"#38bdf8",
+    desc:"由 OpenAI 與 GitHub 合作推出的 AI 程式碼自動補全工具，無縫整合至 VS Code 等 IDE，顯著提升開發人員的寫碼效率。",
+    tags:["程式開發","Coding","VS Code","AI 補全"],
+    url:"https://github.com/features/copilot",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>'
+  },
+  {
+    id:"notestudio", name:"NoteStudio Pro - 雲端筆記與附件系統", cat:"紀錄管理", color:"#15803d", color2:"#4ade80",
+    desc:"雲端筆記加附件管理，文字同檔案一齊整理好，隨時隨地開返嚟睇、改同分享，唔怕唔見。",
+    tags:["雲端筆記","附件","NoteStudio","notes"],
+    url:"https://script.google.com/macros/s/AKfycbyg_-yy5wY2Yj-BD6v-5PEP3oMQtGx27tGzyqz6Be8XIbISvWY7nh9FF2zomIYMg2Yb/exec",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 21V4.5A1.5 1.5 0 0 1 6 3Z"/><path d="M14.5 3v4.5H19M8.5 12h7M8.5 16h5"/></svg>'
+  },
+  {
+    id:"qr", name:"QR Code & 短網址(tinyurl)", cat:"生活分享", color:"#0e7490", color2:"#22d3ee",
+    desc:"快速將長網址縮短，並在產生的同時免費取得對應的 QR Code。這個工具不需要註冊就能馬上使用。",
+    tags:["QR Code","短網址","tinyurl","分享"],
+    url:"https://script.google.com/macros/s/AKfycbwcy3duZqUBDoeD0VMxGGR9GbkXxF1ygyD74jB9kKYS3NOBQ3d-cJUbgfHP8juzNv7SWg/exec",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v.01M13.5 20.5v.01M17.5 17.5h3v3h-3z"/></svg>'
+  }
+];
+
+var CATS = [
+  {name:"全部工具", color:"#0f766e"},
+  {name:"工作效率", color:"#0f766e"},
+  {name:"紀錄管理", color:"#b45309"},
+  {name:"開發創作", color:"#6d28d9"},
+  {name:"生活分享", color:"#be3455"}
+];
+
+var state = { q:"", cat:"全部工具", favOnly:false, sort:"fav" };
+var favorites = loadJSON("ai-tools-favorites", []);
+var recent = loadJSON("ai-tools-recent", {}); /* id -> timestamp */
+
+function loadJSON(key, fallback){
+  try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function saveJSON(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+}
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function isFav(id){ return favorites.indexOf(id) !== -1; }
+
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+function timeAgo(ts){
+  var s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 60) return "啱啱用過";
+  var m = Math.floor(s / 60); if (m < 60) return m + " 分鐘前";
+  var h = Math.floor(m / 60); if (h < 24) return h + " 小時前";
+  var d = Math.floor(h / 24); if (d < 30) return d + " 日前";
+  var dt = new Date(ts);
+  return (dt.getMonth()+1) + "月" + dt.getDate() + "日";
+}
+
+function markUsed(id){
+  recent[id] = Date.now();
+  saveJSON("ai-tools-recent", recent);
+  renderRecent();
+  renderGrid();
+}
+
+function visibleTools(){
+  var q = state.q.trim().toLowerCase();
+  var list = TOOLS.filter(function(t){
+    if (state.cat !== "全部工具" && t.cat !== state.cat) return false;
+    if (state.favOnly && !isFav(t.id)) return false;
+    if (q){
+      var hay = (t.name + " " + t.cat + " " + t.desc + " " + t.tags.join(" ")).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  var idx = {}; TOOLS.forEach(function(t,i){ idx[t.id] = i; });
+  list.sort(function(a,b){
+    if (state.sort === "name") return a.name.localeCompare(b.name, "zh-HK");
+    if (state.sort === "recent"){
+      var ra = recent[a.id] || 0, rb = recent[b.id] || 0;
+      if (rb !== ra) return rb - ra;
+      return idx[a.id] - idx[b.id];
+    }
+    /* fav first */
+    var fa = isFav(a.id) ? 0 : 1, fb = isFav(b.id) ? 0 : 1;
+    if (fa !== fb) return fa - fb;
+    return idx[a.id] - idx[b.id];
+  });
+  return list;
+}
+
+function renderCats(){
+  var wrap = $("cats"); wrap.innerHTML = "";
+  CATS.forEach(function(c){
+    var n = c.name === "全部工具" ? TOOLS.length : TOOLS.filter(function(t){ return t.cat === c.name; }).length;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cat";
+    b.setAttribute("aria-pressed", state.cat === c.name ? "true" : "false");
+    b.innerHTML = '<span class="dot" style="background:' + c.color + '"></span>' + esc(c.name) + '<span class="n">' + n + "</span>";
+    b.addEventListener("click", function(){ state.cat = c.name; renderCats(); renderGrid(); });
+    wrap.appendChild(b);
+  });
+}
+
+function renderRecent(){
+  var wrap = $("recentList"); wrap.innerHTML = "";
+  var used = TOOLS.filter(function(t){ return recent[t.id]; })
+    .sort(function(a,b){ return recent[b.id] - recent[a.id]; }).slice(0, 4);
+  if (!used.length){
+    wrap.innerHTML = '<p class="recent-empty">未用過任何工具。開一次之後，嗰個工具會自動出現喺呢度，方便下次一撳即入。</p>';
+    return;
+  }
+  used.forEach(function(t){
+    var a = document.createElement("a");
+    a.className = "recent-item"; a.href = t.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.innerHTML = '<span class="rdot" style="background:' + t.color + '"></span><span>' + esc(t.name) + '</span><span class="when">' + timeAgo(recent[t.id]) + "</span>";
+    a.addEventListener("click", function(){ markUsed(t.id); });
+    wrap.appendChild(a);
+  });
+}
+
+var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95Z"/></svg>';
+var STAR_O = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6 .87-4.35 4.24 1.03 5.99L12 16.98l-5.38 2.82 1.03-5.99L3.3 9.57l6-.87Z"/></svg>';
+
+function renderGrid(){
+  var list = visibleTools();
+  var grid = $("grid"); grid.innerHTML = "";
+  $("empty").hidden = list.length > 0;
+  if (!list.length && state.favOnly && !state.q){
+    $("emptyText").textContent = "你未收藏任何工具。撳卡片右上角粒星，嗰個工具就會置頂同出現喺呢度。";
+  } else {
+    $("emptyText").textContent = "試下換個關鍵字，或者清除篩選睇返全部七個工具。";
+  }
+  $("resultCount").innerHTML = "顯示 <span>" + list.length + "</span> / " + TOOLS.length + " 個工具" +
+    (favorites.length ? " · 已收藏 " + favorites.length + " 個" : "");
+
+  list.forEach(function(t, i){
+    var card = document.createElement("article");
+    card.className = "card" + (recent[t.id] ? " used" : "");
+    var tags = t.tags.map(function(tag){ return '<span class="tag">' + esc(tag) + "</span>"; }).join("");
+    card.innerHTML =
+      '<div class="cover" style="background:linear-gradient(135deg,' + t.color + "," + t.color2 + ')">' +
+        '<span class="chip">' + esc(t.cat) + (isFav(t.id) ? " · 已置頂" : "") + "</span>" +
+        '<button type="button" class="fav-btn" aria-pressed="' + isFav(t.id) + '" aria-label="' +
+          (isFav(t.id) ? "取消收藏 " : "收藏置頂 ") + esc(t.name) + '" title="' + (isFav(t.id) ? "取消收藏" : "收藏置頂") + '">' +
+          (isFav(t.id) ? STAR : STAR_O) + "</button>" +
+        '<span class="big-icon" aria-hidden="true">' + t.icon + "</span>" +
+        '<span class="num">' + (i + 1) + "<small>撳 " + (i + 1) + " 開啟</small></span>" +
+      "</div>" +
+      '<div class="card-body">' +
+        "<h2>" + esc(t.name) + "</h2>" +
+        "<p>" + esc(t.desc) + "</p>" +
+        '<div class="tags">' + tags + "</div>" +
+        '<div class="last-used">上次使用：' + (recent[t.id] ? timeAgo(recent[t.id]) : "") + "</div>" +
+        '<div class="actions">' +
+          '<a class="open-btn" href="' + t.url + '" target="_blank" rel="noopener noreferrer">開啟工具' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' +
+          '<button type="button" class="copy-btn" aria-label="複製 ' + esc(t.name) + ' 連結">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製</button>' +
+        "</div>" +
+      "</div>";
+
+    card.querySelector(".fav-btn").addEventListener("click", function(){
+      if (isFav(t.id)){
+        favorites = favorites.filter(function(id){ return id !== t.id; });
+        toast("已取消收藏「" + t.name + "」");
+      } else {
+        favorites.push(t.id);
+        toast("已收藏「" + t.name + "」，置頂顯示");
+      }
+      saveJSON("ai-tools-favorites", favorites);
+      renderGrid();
+    });
+    card.querySelector(".open-btn").addEventListener("click", function(){ markUsed(t.id); });
+    card.querySelector(".copy-btn").addEventListener("click", function(){
+      copyText(t.url, "已複製「" + t.name + "」連結");
+    });
+    grid.appendChild(card);
+  });
+}
+
+function copyText(text, okMsg){
+  function done(){ toast(okMsg); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("複製唔到，請長按連結手動複製"); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+
+/* ---------- controls ---------- */
+$("search").addEventListener("input", function(e){ state.q = e.target.value; renderGrid(); });
+$("favToggle").addEventListener("click", function(){
+  state.favOnly = !state.favOnly;
+  this.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  renderGrid();
+});
+$("sortSel").addEventListener("change", function(e){ state.sort = e.target.value; renderGrid(); });
+$("clearBtn").addEventListener("click", function(){
+  state.q = ""; state.cat = "全部工具"; state.favOnly = false;
+  $("search").value = "";
+  $("favToggle").setAttribute("aria-pressed", "false");
+  renderCats(); renderGrid();
+  $("search").focus();
+});
+
+document.addEventListener("keydown", function(e){
+  var tag = (e.target && e.target.tagName) || "";
+  var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target.isContentEditable;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
+    e.preventDefault(); $("search").focus(); $("search").select(); return;
+  }
+  if (e.key === "Escape" && typing){
+    $("search").value = ""; state.q = ""; renderGrid(); $("search").blur(); return;
+  }
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "/"){ e.preventDefault(); $("search").focus(); return; }
+  if (/^[1-7]$/.test(e.key)){
+    var list = visibleTools();
+    var t = list[parseInt(e.key, 10) - 1];
+    if (t){ markUsed(t.id); window.open(t.url, "_blank", "noopener"); }
+  }
+});
+
+/* ---------- theme ---------- */
+function currentTheme(){
+  var set = document.documentElement.dataset.theme;
+  if (set) return set;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+function paintThemeBtn(){
+  var dark = currentTheme() === "dark";
+  $("themeLabel").textContent = dark ? "淺色模式" : "深色模式";
+  $("themeIcon").innerHTML = dark
+    ? '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/>'
+    : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+}
+$("themeBtn").addEventListener("click", function(){
+  var next = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try{ localStorage.setItem("ai-tools-theme", next); }catch(e){}
+  paintThemeBtn();
+  toast(next === "dark" ? "已切換深色模式" : "已切換淺色模式");
+});
+if (window.matchMedia){
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintThemeBtn);
+}
+
+/* ---------- clock & greeting (Hong Kong) ---------- */
+function tickClock(){
+  var now = new Date();
+  var parts = new Intl.DateTimeFormat("zh-HK", {
+    timeZone:"Asia/Hong_Kong", hour12:false,
+    year:"numeric", month:"long", day:"numeric", weekday:"long",
+    hour:"2-digit", minute:"2-digit", second:"2-digit"
+  }).formatToParts(now);
+  var get = function(type){ var p = parts.filter(function(x){ return x.type === type; })[0]; return p ? p.value : ""; };
+  var hour = parseInt(get("hour"), 10) % 24;
+  $("clock").textContent = get("hour") + ":" + get("minute");
+  $("clockSec").textContent = ":" + get("second");
+  var monthTxt = get("month");
+  if (monthTxt.indexOf("月") === -1) monthTxt += "月";
+  $("dateline").textContent = get("year") + "年" + monthTxt + get("day") + "日 " + get("weekday") + " · 香港";
+  $("greeting").textContent =
+    hour < 5 ? "夜深了" : hour < 12 ? "早晨" : hour < 18 ? "午安" : "晚安";
+}
+
+renderCats();
+renderRecent();
+renderGrid();
+paintThemeBtn();
+tickClock();
+setInterval(tickClock, 1000);
+setInterval(renderRecent, 60000);
+</script>
 </body>
 </html>
