@@ -1,245 +1,523 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lslkenneth-探索誌</title>
-    <style>
-        /* ==========================================================================
-           1. 全域初始化 (Global Reset & Typography)
-           ========================================================================== */
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            line-height: 1.7;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f2f5; /* 舒適的淡灰色背景 */
-            color: #333333;
-        }
-
-        /* ==========================================================================
-           2. 頁首與橫幅 (Header)
-           ========================================================================== */
-        header {
-            background-color: #1e3d59; /* 深藍底色 */
-            color: #ffffff;
-            text-align: center;
-            /* [盒子模型應用]：內襯距讓文字擁有舒適的呼吸空間 */
-            padding: 50px 20px;
-        }
-        header h1 {
-            margin: 0 0 10px 0;
-            font-size: 2.5em;
-            letter-spacing: 2px;
-        }
-        header p {
-            margin: 0;
-            color: #b3cde3;
-            font-size: 1.1em;
-        }
-
-        /* ==========================================================================
-           3. 導覽列與彈性盒子 (Navigation & Flexbox)
-           ========================================================================== */
-        nav {
-            background-color: #17b978; /* 活力綠 */
-            position: sticky;          /* 網頁滾動時會固定在最上方 */
-            top: 0;
-            z-index: 1000;
-            /* [盒子模型應用]：下方加一點微弱的陰影，製造出層次感 */
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        nav ul {
-            list-style: none; /* 去除原本清單的黑點 */
-            margin: 0;
-            padding: 0;
-            
-            /* 【彈性盒子 Flexbox 魔法啟動】 */
-            display: flex;            /* 讓子元素 <li> 橫向並排 */
-            justify-content: center;   /* 讓所有目錄項目在水平方向完美置中 */
-            align-items: center;       /* 垂直方向也完美置中 */
-        }
-
-        nav li a {
-            display: block;
-            color: #ffffff;
-            text-decoration: none;    /* 去除超連結底線 */
-            font-weight: 600;
-            font-size: 1.05em;
-            
-            /* [盒子模型應用]：撐大點擊範圍，讓使用者更好點選 */
-            padding: 18px 30px;
-            
-            /* 【滑鼠懸停過渡設定】 */
-            transition: all 0.3s ease; /* 讓接下來的 hover 顏色變化過程花費 0.3 秒，顯得柔和 */
-        }
-
-        /* 【滑鼠懸停效果 :hover】 */
-        nav li a:hover {
-            background-color: #118f5c; /* 懸停時，背景顏色變深綠 */
-            letter-spacing: 1px;       /* 懸停時，字體稍微擴張，增加動態回饋 */
-        }
-
-        /* ==========================================================================
-           4. 主要內容區與網頁版面 (Main Layout)
-           ========================================================================== */
-        main {
-            /* [盒子模型應用]：設定最大寬度，在大螢幕上不會無限拉長 */
-            max-width: 1000px;
-            /* [盒子模型應用]：上下留出 40px 距離，左右 auto 代表自動置中 */
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        /* 大範疇區塊卡片化 */
-        section {
-            background-color: #ffffff; /* 卡片白色底色 */
-            /* [盒子模型應用]：讓裡面的內容與卡片邊緣保持 35px 的完美距離 */
-            padding: 35px;
-            /* [盒子模型應用]：卡片與卡片之間保持 40px 的外邊距 */
-            margin-bottom: 40px;
-            
-            border-radius: 12px;       /* 優雅的圓角 */
-            box-shadow: 0 6px 18px rgba(0,0,0,0.03); /* 現代感微陰影 */
-        }
-
-        section h2 {
-            color: #1e3d59;
-            margin-top: 0;
-            margin-bottom: 25px;
-            font-size: 1.8em;
-            /* [盒子模型應用]：利用底部邊框做出一條時尚的裝飾分隔線 */
-            border-bottom: 3px solid #17b978;
-            padding-bottom: 12px;
-        }
-
-        /* 文章內容列表 */
-        .article-list {
-            /* 【彈性盒子 Flexbox 再次發威】 */
-            display: flex;
-            flex-direction: column;    /* 讓裡面的文章卡片直向排列 */
-            gap: 20px;                 /* 子元素（文章）之間的間距，不用辛苦調 margin 了 */
-        }
-
-        /* 文章卡片美化 */
-        article {
-            background-color: #f8f9fa;
-            /* [盒子模型應用]：文章內的內襯距 */
-            padding: 25px;
-            
-            /* [盒子模型應用]：左側加上一條橘色的粗邊框，凸顯視覺重點 */
-            border-left: 6px solid #ff6e40;
-            border-radius: 4px;
-            
-            /* 【滑鼠懸停過渡設定】 */
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        /* 【滑鼠懸停效果 :hover】文章卡片微浮動 */
-        article:hover {
-            transform: translateY(-4px); /* 滑鼠移上去時，卡片往上飄移 4 像素 */
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* 陰影加深，營造真的浮起來的立體感 */
-        }
-
-        article h3 {
-            margin: 0 0 12px 0;
-            color: #222222;
-            font-size: 1.3em;
-        }
-
-        article p {
-            margin: 0 0 15px 0;
-            color: #666666;
-        }
-
-        /* 文章閱讀更多超連結 */
-        article a {
-            color: #ff6e40;
-            text-decoration: none;
-            font-weight: bold;
-            display: inline-block;
-            transition: color 0.2s;
-        }
-
-        /* 【滑鼠懸停效果 :hover】 */
-        article a:hover {
-            color: #dd4b1a; /* 懸停時字體變更深的橘紅色 */
-            text-decoration: underline; /* 出現底線 */
-        }
-
-        /* ==========================================================================
-           5. 頁尾 (Footer)
-           ========================================================================== */
-        footer {
-            text-align: center;
-            background-color: #1e3d59;
-            color: #b3cde3;
-            font-size: 0.9em;
-            /* [盒子模型應用]：控制上下內邊距 */
-            padding: 25px 20px;
-            margin-top: 60px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>探索誌 | 科技・旅遊・美食</title>
+<meta name="description" content="探索誌：掌握科技趨勢、走遍世界角落、品嚐在地美食。AI工具、旅遊足跡與每日三餸一湯。">
+<style>
+:root{
+  --navy:#1e3d59;--navy2:#12283d;--green:#17b978;--green-d:#118f5c;--orange:#ff6e40;
+  --bg:#eef2f5;--surface:#ffffff;--surface2:#f7f9fa;--text:#1c2b38;--muted:#5d7183;
+  --line:#dce5ec;--shadow:0 10px 30px rgba(30,61,89,.10);--shadow-h:0 18px 42px rgba(30,61,89,.18);
+  --radius:18px;--nav-h:64px;
+}
+[data-theme="dark"]{
+  --bg:#0d1822;--surface:#162635;--surface2:#1b3043;--text:#eaf2f8;--muted:#a7bccb;
+  --line:#28445c;--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-h:0 18px 42px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"PingFang TC","PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+nav{position:sticky;top:0;z-index:1000;height:var(--nav-h);background:rgba(30,61,89,.94);backdrop-filter:blur(10px);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.nav-in{max-width:1120px;margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:2px;text-decoration:none;white-space:nowrap}
+.brand svg{width:32px;height:32px;flex:none}
+.nav-links{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0}
+.nav-links a{display:block;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:600;color:#d7e6f2;transition:.25s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.nav-links a.active{background:var(--green);color:#fff}
+.icon-btn{margin-left:6px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:.25s;flex:none}
+.icon-btn:hover{background:rgba(255,255,255,.15)}
+.icon-btn svg{width:20px;height:20px}
+#menuBtn{display:none}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--navy2),var(--navy) 45%,#14524a 80%,var(--green-d));background-size:220% 220%;animation:heroShift 16s ease infinite}
+@keyframes heroShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.route{stroke-dasharray:7 9;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-64}}
+.pulse{animation:pulse 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.9);opacity:.25}}
+.hero-in{position:relative;max-width:1120px;margin:0 auto;padding:74px 20px 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:.85rem;letter-spacing:3px;color:#cfe8dc}
+.hero h1{margin:18px 0 8px;font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:10px;line-height:1.15}
+.hero h1 .dot{color:var(--orange)}
+.tagline{margin:0;font-size:clamp(1.02rem,2.6vw,1.3rem);color:#c9dcea;letter-spacing:1px}
+.clock{margin-top:26px;display:inline-flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 18px;font-variant-numeric:tabular-nums}
+.clock b{font-size:1.35rem;letter-spacing:1px}
+.clock span{color:#c9dcea;font-size:.95rem}
+.hero-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;transition:.25s;border:2px solid transparent}
+.btn svg{width:18px;height:18px}
+.btn-main{background:var(--orange);color:#fff}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,110,64,.4)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.stats{max-width:1120px;margin:-34px auto 0;padding:0 20px;position:relative;z-index:5}
+.stats-in{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.stat{padding:20px 12px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:1.7rem;color:var(--navy);line-height:1.2}
+[data-theme="dark"] .stat b{color:#7fd8b4}
+.stat span{color:var(--muted);font-size:.9rem}
+.toolbar{max-width:1120px;margin:38px auto 6px;padding:0 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.search{flex:1 1 280px;position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
+.search input{width:100%;padding:13px 52px 13px 46px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:1rem;font-family:inherit;transition:.25s}
+.search input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(23,185,120,.18)}
+.search kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 8px;color:var(--muted);font-size:.85rem;background:var(--surface2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;transition:.25s}
+.chip:hover{border-color:var(--green)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+[data-theme="dark"] .chip.on{background:var(--green);border-color:var(--green)}
+.today{max-width:1120px;margin:26px auto 0;padding:0 20px}
+.today-card{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:linear-gradient(115deg,var(--navy),#17503f);color:#fff;border-radius:var(--radius);padding:26px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.today-card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,110,64,.5),transparent 70%)}
+.today-card .t-label{font-size:.85rem;letter-spacing:3px;color:#ffd9cc;font-weight:700}
+.today-card h2{margin:4px 0 2px;font-size:1.55rem}
+.today-card p{margin:0;color:#cfe0ee}
+.today-card .btn{margin-left:auto;position:relative;z-index:1;background:#fff;color:var(--navy)}
+.today-card .btn:hover{transform:translateY(-2px)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 30px}
+section{padding-top:44px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sec-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.sec-ico svg{width:26px;height:26px}
+.ico-tech{background:linear-gradient(135deg,var(--navy),#2c5f8a)}
+.ico-travel{background:linear-gradient(135deg,var(--green),#0e8a5f)}
+.ico-food{background:linear-gradient(135deg,var(--orange),#e04e24)}
+.sec-head h2{margin:0;font-size:1.75rem;color:var(--navy);letter-spacing:1px}
+[data-theme="dark"] .sec-head h2{color:#eaf2f8}
+.sec-head .en{color:var(--muted);font-size:.9rem;letter-spacing:2px;text-transform:uppercase}
+.sec-sub{margin:0 0 22px 62px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:5px;border-radius:0 4px 4px 0;background:var(--orange)}
+.card.tech::before{background:var(--navy)}
+.card.travel::before{background:var(--green)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-h)}
+.card .tag{align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:2px;padding:3px 12px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.card h3{margin:14px 0 8px;font-size:1.3rem;line-height:1.4}
+.card p{margin:0 0 18px;color:var(--muted);flex:1}
+.card-foot{display:flex;align-items:center;gap:10px}
+.go{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--orange);text-decoration:none}
+.go svg{width:17px;height:17px;transition:transform .25s}
+.go:hover{text-decoration:underline}
+.go:hover svg{transform:translateX(4px)}
+.pin{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.pin svg{width:18px;height:18px}
+.pin:hover{border-color:var(--orange);color:var(--orange)}
+.pin.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.pin-badge{position:absolute;top:18px;right:20px;font-size:.75rem;font-weight:800;color:var(--orange);letter-spacing:1px;display:none}
+.card.pinned .pin-badge{display:block}
+.card.pinned{border-color:var(--orange)}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:1.05rem}
+.empty.show{display:block}
+section.hide,.card.hide{display:none}
+footer{margin-top:64px;background:var(--navy2);color:#b3cde3;text-align:center;padding:38px 20px 30px}
+footer .f-brand{color:#fff;font-size:1.3rem;font-weight:800;letter-spacing:4px;margin-bottom:6px}
+footer p{margin:4px 0}
+footer .f-links{display:flex;justify-content:center;gap:22px;margin:16px 0 6px;flex-wrap:wrap}
+footer .f-links a{color:#d7e6f2;text-decoration:none;font-weight:600}
+footer .f-links a:hover{color:var(--green)}
+#toTop{position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:50%;border:none;background:var(--green);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px rgba(23,185,120,.45);opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;z-index:999}
+#toTop svg{width:22px;height:22px}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{background:var(--green-d)}
+@media (max-width:760px){
+  .nav-links{position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;background:var(--navy);padding:10px 16px 16px;gap:2px;display:none;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 16px}
+  #menuBtn{display:grid;margin-left:auto}
+  .stats-in{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:none}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .sec-sub{margin-left:0}
+  .today-card .btn{margin-left:0}
+  .hero-in{padding:52px 20px 56px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
+<nav aria-label="主導覽">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="探索誌首頁">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke="#17b978" stroke-width="3"/><path d="M32 16 L26.5 26.5 L16 32 L21.5 21.5 Z" fill="#ff6e40"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+      探索誌
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tech" data-nav="tech">科技焦點</a></li>
+      <li><a href="#travel" data-nav="travel">旅遊足跡</a></li>
+      <li><a href="#food" data-nav="food">美食饗宴</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深色／淺色模式" title="深色／淺色">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
 
-    <header>
-        <h1>探索誌</h1>
-        <p>掌握科技趨勢、走遍世界角落、品嚐在地美食</p>
-    </header>
+<header class="hero" id="top">
+  <svg class="hero-art" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.4">
+      <path d="M-40 380 C200 300 320 420 560 330 S980 200 1260 280"/>
+      <path d="M-40 420 C220 340 360 460 600 370 S1000 240 1260 320"/>
+      <path d="M-40 330 C180 260 300 370 540 290 S960 160 1260 230"/>
+      <circle cx="1010" cy="110" r="60"/><circle cx="1010" cy="110" r="105"/><circle cx="1010" cy="110" r="150"/>
+      <circle cx="120" cy="90" r="42"/><circle cx="120" cy="90" r="78"/>
+    </g>
+    <path class="route" d="M90 360 C300 210 470 330 660 215 S980 90 1085 130" fill="none" stroke="#ff6e40" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="90" cy="360" r="7" fill="#17b978" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="660" cy="215" r="6" fill="#fff"/>
+    <circle class="pulse" cx="1085" cy="130" r="10" fill="rgba(255,110,64,.55)"/>
+    <circle cx="1085" cy="130" r="7" fill="#ff6e40" stroke="#fff" stroke-width="2.5"/>
+    <g fill="rgba(255,255,255,.75)" font-size="15" font-family="inherit">
+      <text x="70" y="395">香港</text><text x="1052" y="105">下一站</text>
+    </g>
+  </svg>
+  <div class="hero-in">
+    <span class="eyebrow">EXPLORE · 科技 × 旅遊 × 美食</span>
+    <h1>探索誌<span class="dot">.</span></h1>
+    <p class="tagline">掌握科技趨勢、走遍世界角落、品嚐在地美食</p>
+    <div class="clock" aria-live="off">
+      <b id="hkTime">--:--:--</b>
+      <span id="hkDate">香港時間載入中…</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-main" href="Food/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 3v18M18 3c-1.7 1.2-2.5 3.4-2.5 6 0 2 .8 3 2.5 3v9"/></svg>
+        今日三餸一湯
+      </a>
+      <a class="btn btn-ghost" href="#tech">開始探索</a>
+    </div>
+  </div>
+</header>
 
-    <nav>
-        <ul>
-            <li><a href="#tech">💻 科技焦點 (Tech)</a></li>
-            <li><a href="#travel">✈️ 旅遊足跡 (Travel)</a></li>
-            <li><a href="#food">🍕 美食饗宴 (Food)</a></li>
-        </ul>
-    </nav>
+<div class="stats" aria-label="網站統計">
+  <div class="stats-in">
+    <div class="stat"><b>3</b><span>探索範疇</span></div>
+    <div class="stat"><b>6</b><span>精選頁面</span></div>
+    <div class="stat"><b>66</b><span>家常菜式輪換</span></div>
+    <div class="stat"><b>2001</b><span>探索起點</span></div>
+  </div>
+</div>
 
-    <main>
+<div class="toolbar">
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="searchBox" type="search" placeholder="搜尋工具、旅程、菜式…" aria-label="搜尋卡片">
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+  <div class="chips" role="group" aria-label="分類篩選">
+    <button class="chip on" type="button" data-filter="all">全部</button>
+    <button class="chip" type="button" data-filter="tech">科技</button>
+    <button class="chip" type="button" data-filter="travel">旅遊</button>
+    <button class="chip" type="button" data-filter="food">美食</button>
+    <button class="chip" type="button" data-filter="fav">我的收藏</button>
+  </div>
+</div>
 
-        <section id="tech">
-            <h2>💻 科技焦點</h2>
-            
-            <div class="article-list">
-                <article>
-                    <h3>【AI人工智慧】人工智能生產出來的各種工具</h3>
-                    <p>人工智慧工作、學習與創意產業上的實際應用、自動化工作流與生成式技術協助提升效能...</p>
-                    <a href="https://lslkenneth0710.github.io/web/AI-tools/AI-tools.html" target="_blank" rel="noopener noreferrer">閱讀更多...</a>
-                </article>
-            </div>
-        </section>
+<div class="today">
+  <div class="today-card">
+    <div>
+      <div class="t-label">今日推介 · <span id="todayDate"></span></div>
+      <h2 id="todayTitle">每日三餸一湯</h2>
+      <p id="todayDesc">2大2小份量，詳細做法連影片，買餸清單逐樣勾。</p>
+    </div>
+    <a class="btn" href="Food/">睇今日餐單
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>
 
-        <section id="travel">
-            <h2>✈️ 旅遊足跡</h2>
-            
-            <div class="article-list">
-                <article>
-                    <h3>旅遊行程</h3>
-                    <p>【全球】規劃旅遊行程，確定目的地、天數、同行人數及預算</p>
-                    <a href="https://lslkenneth0710.github.io/web/Travel/Travel.html" target="_blank" rel="noopener noreferrer">閱讀更多...</a>
-                </article>
-            </div>
-        </section>
+<main id="main">
+  <section id="tech" aria-labelledby="techH">
+    <div class="sec-head">
+      <span class="sec-ico ico-tech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg></span>
+      <div><h2 id="techH">科技焦點</h2><span class="en">Tech</span></div>
+    </div>
+    <p class="sec-sub">人工智能工具同實用小工具，工作、學習、創意都幫到手。</p>
+    <div class="grid">
+      <article class="card tech" data-cat="tech" data-id="ai-tools" data-search="ai 人工智能 工具箱 工具 寫作 繪圖 自動化 chatgpt">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">AI 工具</span>
+        <h3>AI 人工智能工具箱</h3>
+        <p>人工智能喺工作、學習與創意產業嘅實際應用：自動化工作流同生成式技術，幫你提升效能。</p>
+        <div class="card-foot">
+          <a class="go" href="AI-tools/AI-tools.html">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏 AI 人工智能工具箱" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+      <article class="card tech" data-cat="tech" data-id="other-tools" data-search="其他 工具 實用 小工具 qr 密碼 計時 單位 轉換">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">實用工具</span>
+        <h3>其他工具</h3>
+        <p>日常用得著嘅小工具集合，開頁即用，唔使安裝，手機電腦都啱。</p>
+        <div class="card-foot">
+          <a class="go" href="AI-tools/Other.html">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏其他工具" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </section>
 
-        <section id="food">
-            <h2>🍕 美食饗宴</h2>
-            
-            <div class="article-list">
-                <article>
-                    <h3>【台北】捷運中山站必吃拉麵地圖</h3>
-                    <p>嚴選 5 間豚骨、雞白湯與沾麵名店，拉麵愛好者絕對不能錯過的排隊指南！我們從湯頭濃郁度、麵條Ｑ度以及叉燒厚度為你做最全面的評分...</p>
-                    <a href="#">閱讀更多...</a>
-                </article>
-            </div>
-        </section>
+  <section id="travel" aria-labelledby="travelH">
+    <div class="sec-head">
+      <span class="sec-ico ico-travel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></span>
+      <div><h2 id="travelH">旅遊足跡</h2><span class="en">Travel</span></div>
+    </div>
+    <p class="sec-sub">行程規劃同旅途記錄，下一站去邊度，慢慢揀。</p>
+    <div class="grid">
+      <article class="card travel" data-cat="travel" data-id="travel" data-search="旅遊 行程 規劃 全球 目的地 預算 旅行">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">行程規劃</span>
+        <h3>旅遊行程</h3>
+        <p>規劃旅遊行程：確定目的地、天數、同行人數及預算，一步步砌好成個旅程。</p>
+        <div class="card-foot">
+          <a class="go" href="Travel/Travel.html">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏旅遊行程" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+      <article class="card travel" data-cat="travel" data-id="bangkok2026" data-search="bangkok 曼谷 泰國 2026 旅行 美食 購物">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">2026 旅程</span>
+        <h3>Bangkok 2026</h3>
+        <p>曼谷之旅：街頭美食、夜市同城市探索，2026 年嘅泰國足跡。</p>
+        <div class="card-foot">
+          <a class="go" href="Travel/Bangkok2026.html">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏 Bangkok 2026" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+      <article class="card travel" data-cat="travel" data-id="kyushu2025" data-search="kyushu 九州 日本 2025 福岡 旅行 溫泉">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">2025 旅程</span>
+        <h3>Kyushu 2025</h3>
+        <p>九州之旅：福岡、溫泉同鄉郊風光，2025 年嘅日本足跡。</p>
+        <div class="card-foot">
+          <a class="go" href="Travel/Kyushu2025.html">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏 Kyushu 2025" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </section>
 
-    </main>
+  <section id="food" aria-labelledby="foodH">
+    <div class="sec-head">
+      <span class="sec-ico ico-food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 3v18M18 3c-1.7 1.2-2.5 3.4-2.5 6 0 2 .8 3 2.5 3v9"/></svg></span>
+      <div><h2 id="foodH">美食饗宴</h2><span class="en">Food</span></div>
+    </div>
+    <p class="sec-sub">唔使諗今晚煮乜：每日一套家常餐單，照住煮就得。</p>
+    <div class="grid">
+      <article class="card food" data-cat="food" data-id="daily-menu" data-search="美食 三餸一湯 每日 餐單 食譜 煮餸 買餸 湯 家常">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">每日更新</span>
+        <h3>每日三餸一湯</h3>
+        <p>2大2小份量，每朝自動換新餐單。每道菜詳細做法連影片，買餸清單可以逐樣勾，歷史餐單隨時翻睇。</p>
+        <div class="card-foot">
+          <a class="go" href="Food/">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏每日三餸一湯" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </section>
 
-    <footer>
-        <p>©探索誌. 保留所有權利 | By lslkenneth 2001-2026。</p>
-    </footer>
+  <p class="empty" id="emptyMsg">搵唔到相關內容，試下其他關鍵字，或者清除篩選。</p>
+</main>
 
+<footer>
+  <div class="f-brand">探索誌</div>
+  <p>掌握科技趨勢、走遍世界角落、品嚐在地美食</p>
+  <div class="f-links">
+    <a href="#tech">科技焦點</a>
+    <a href="#travel">旅遊足跡</a>
+    <a href="#food">美食饗宴</a>
+    <a href="Food/">每日三餸一湯</a>
+  </div>
+  <p>©探索誌 By lslkenneth 2001-2026</p>
+</footer>
+
+<button id="toTop" type="button" aria-label="返回頂部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+</button>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  /* 主題：記住選擇，第一次跟系統 */
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem("tz-theme"); } catch (e) {}
+  if (savedTheme === "dark" || savedTheme === "light") {
+    root.setAttribute("data-theme", savedTheme);
+  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    root.setAttribute("data-theme", "dark");
+  }
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("tz-theme", next); } catch (e) {}
+  });
+
+  /* 手機選單 */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", function () {
+    var open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
+  });
+  navLinks.addEventListener("click", function (e) {
+    if (e.target.closest("a")) {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* 香港時間 + 今日推介日期 */
+  var timeEl = document.getElementById("hkTime");
+  var dateEl = document.getElementById("hkDate");
+  var todayDateEl = document.getElementById("todayDate");
+  var timeFmt = new Intl.DateTimeFormat("zh-Hant-HK", { timeZone: "Asia/Hong_Kong", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  var dateFmt = new Intl.DateTimeFormat("zh-Hant-HK", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "long", day: "numeric", weekday: "long" });
+  var shortFmt = new Intl.DateTimeFormat("zh-Hant-HK", { timeZone: "Asia/Hong_Kong", month: "long", day: "numeric", weekday: "short" });
+  function tick() {
+    var now = new Date();
+    timeEl.textContent = timeFmt.format(now);
+    dateEl.textContent = "香港 · " + dateFmt.format(now);
+    todayDateEl.textContent = shortFmt.format(now);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* 今日推介：按香港日期輪換一句 */
+  var teasers = [
+    "今日煮乜好？三餸一湯已經幫你諗好，買餸清單逐樣勾。",
+    "家常小菜輪住煮，14 日唔重複，詳細步驟連影片。",
+    "2大2小啱啱好，唔使諗、唔使秤，照住份量買就得。",
+    "一肉一菜一湯，清淡又送飯，今晚就煮呢套。",
+    "街市買餸清單匯總好，勾完一樣買一樣，唔漏嘢。",
+    "每道菜有成品相，睇到煮出嚟係咩樣先落鑊。",
+    "歷史餐單翻得到，邊日煮過咩，一眼睇晒。"
+  ];
+  var hkParts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  var dayNum = Math.floor(Date.parse(hkParts + "T00:00:00Z") / 86400000);
+  document.getElementById("todayDesc").textContent = teasers[((dayNum % teasers.length) + teasers.length) % teasers.length];
+
+  /* 收藏 */
+  var favs = [];
+  try { favs = JSON.parse(localStorage.getItem("tz-favs") || "[]"); } catch (e) { favs = []; }
+  if (!Array.isArray(favs)) favs = [];
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  function paintFavs() {
+    cards.forEach(function (card) {
+      var on = favs.indexOf(card.getAttribute("data-id")) !== -1;
+      card.classList.toggle("pinned", on);
+      var pin = card.querySelector(".pin");
+      pin.classList.toggle("on", on);
+      pin.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  cards.forEach(function (card) {
+    card.querySelector(".pin").addEventListener("click", function () {
+      var id = card.getAttribute("data-id");
+      var i = favs.indexOf(id);
+      if (i === -1) favs.push(id); else favs.splice(i, 1);
+      try { localStorage.setItem("tz-favs", JSON.stringify(favs)); } catch (e) {}
+      paintFavs();
+      applyFilter();
+    });
+  });
+  paintFavs();
+
+  /* 搜尋 + 分類篩選 */
+  var searchBox = document.getElementById("searchBox");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var activeFilter = "all";
+  var emptyMsg = document.getElementById("emptyMsg");
+  function applyFilter() {
+    var q = searchBox.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var cat = card.getAttribute("data-cat");
+      var hay = (card.getAttribute("data-search") + " " + card.textContent).toLowerCase();
+      var okCat = activeFilter === "all" || cat === activeFilter ||
+        (activeFilter === "fav" && favs.indexOf(card.getAttribute("data-id")) !== -1);
+      var okQ = !q || hay.indexOf(q) !== -1;
+      var show = okCat && okQ;
+      card.classList.toggle("hide", !show);
+      if (show) visible++;
+    });
+    document.querySelectorAll("main section").forEach(function (sec) {
+      var any = sec.querySelector(".card:not(.hide)");
+      sec.classList.toggle("hide", !any);
+    });
+    emptyMsg.classList.toggle("show", visible === 0);
+    if (visible === 0 && activeFilter === "fav" && !q) {
+      emptyMsg.textContent = "未有收藏。撳卡片右下角粒星，就可以收藏常用頁面。";
+    } else {
+      emptyMsg.textContent = "搵唔到相關內容，試下其他關鍵字，或者清除篩選。";
+    }
+  }
+  searchBox.addEventListener("input", applyFilter);
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.remove("on"); });
+      chip.classList.add("on");
+      activeFilter = chip.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (e.key === "/" && tag !== "input" && tag !== "textarea") {
+      e.preventDefault();
+      searchBox.focus();
+      searchBox.select();
+    }
+    if (e.key === "Escape" && document.activeElement === searchBox) {
+      searchBox.value = "";
+      applyFilter();
+      searchBox.blur();
+    }
+  });
+
+  /* 導覽高亮跟住捲動 */
+  var navMap = {};
+  document.querySelectorAll("[data-nav]").forEach(function (a) { navMap[a.getAttribute("data-nav")] = a; });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("active"); });
+          var link = navMap[en.target.id];
+          if (link) link.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ["tech", "travel", "food"].forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) io.observe(sec);
+    });
+  }
+
+  /* 返回頂部 */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function () {
+    toTop.classList.toggle("show", window.scrollY > 520);
+  }, { passive: true });
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
 </body>
 </html>
