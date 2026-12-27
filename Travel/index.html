@@ -1,353 +1,310 @@
-
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kenneth LENG 的旅遊相關鏈接頁面，包含日本九州、中國桂林與泰國布吉的旅遊資訊。">
-    <title>旅遊足跡 - 相關鏈接</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        kyushu: '#E63946', // 紅色
-                        guilin: '#457B9D', // 藍色
-                        phuket: '#009688', // 藍綠色 (Teal) - 新增
-                        light: '#F8FAFC', 
-                        dark: '#1D3557',
-                        slate: '#64748B'
-                    },
-                    fontFamily: {
-                        sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .card-hover {
-                @apply transition-all duration-300 ease-out;
-            }
-            .card-hover:hover {
-                transform: translateY(-8px);
-                box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.15);
-            }
-            /* 圖片加載過渡 */
-            img {
-                transition: opacity 0.5s ease-in-out, transform 0.7s ease;
-            }
-            img.loading {
-                opacity: 0;
-            }
-            img.loaded {
-                opacity: 1;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="探索誌旅遊足跡：日本九州、中國桂林、西安、韶關、潮汕、張家界與泰國布吉、曼谷北碧芭達雅的旅遊記錄。">
+<title>旅遊足跡｜探索誌</title>
+<style>
+:root{--navy:#1e3d59;--navy2:#12283d;--green:#17b978;--green-d:#118f5c;--orange:#ff6e40;--bg:#eef2f5;--surface:#fff;--surface2:#f7f9fa;--text:#1c2b38;--muted:#5d7183;--line:#dbe4ea;--shadow:0 10px 30px rgba(30,61,89,.10);--radius:20px}
+[data-theme="dark"]{--bg:#0d1822;--surface:#162635;--surface2:#1b3043;--text:#eaf2f8;--muted:#a7bccb;--line:#29445c;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"PingFang TC","PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+a{color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,var(--navy2),var(--navy));color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.topbar-in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:3px;text-decoration:none;font-size:1.1rem}
+.brand svg{width:34px;height:34px}
+.topbar nav{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.topbar nav a{color:#d7e6f2;text-decoration:none;font-weight:600;padding:7px 14px;border-radius:999px;transition:.25s}
+.topbar nav a:hover,.topbar nav a.on{background:var(--green);color:#fff}
+.icon-btn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.icon-btn svg{width:20px;height:20px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--navy2) 0%,var(--navy) 45%,#17503f 100%);color:#fff}
+.hero-art{position:absolute;inset:0;width:100%;height:100%}
+.route{stroke-dasharray:7 9;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-64}}
+.pulse{animation:pulse 2s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.hero-in{position:relative;max-width:1120px;margin:auto;padding:70px 20px 60px}
+.eyebrow{letter-spacing:4px;font-weight:800;color:#ffd9cc;font-size:.85rem}
+.hero h1{margin:12px 0 8px;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:8px;line-height:1.2}
+.hero p{margin:0;color:#cfe0ee;font-size:1.12rem;max-width:640px}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 22px;min-width:120px}
+.stat b{display:block;font-size:1.7rem;line-height:1.2;color:#7fd8b4}
+.stat span{color:#d7e6f2;font-size:.9rem}
+main{max-width:1120px;margin:auto;padding:36px 20px 10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:9px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:10px 18px}
+.search svg{width:19px;height:19px;color:var(--muted);flex:none}
+.search input{border:0;background:transparent;color:var(--text);font:inherit;width:100%;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 17px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;cursor:pointer;font-family:inherit;transition:.25s}
+.chip:hover{border-color:var(--green)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+select{font:inherit;font-weight:700;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.view-toggle{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.view-toggle button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:9px 18px;cursor:pointer}
+.view-toggle button.on{background:var(--navy);color:#fff}
+.result-note{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.card{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(30,61,89,.18)}
+.scene{height:190px;position:relative;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block;transition:transform .6s}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,opacity .5s}
+.card:hover .scene img{transform:scale(1.06)}
+.scene .credit{position:absolute;left:14px;bottom:12px;background:rgba(18,40,61,.72);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;max-width:70%}
+.card:hover .scene svg{transform:scale(1.06)}
+.badges{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px}
+.badge{background:rgba(255,255,255,.92);color:var(--navy);font-weight:800;font-size:.82rem;padding:4px 13px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.badge.date{background:var(--orange);color:#fff}
+.pin{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#8aa0b1;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:.25s}
+.pin svg{width:20px;height:20px}
+.pin:hover{transform:scale(1.1)}
+.pin.fav{color:var(--orange)}
+.pin.fav svg path{fill:currentColor}
+.card-body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.card-body h2{margin:0 0 8px;font-size:1.42rem;color:var(--navy)}
+[data-theme="dark"] .card-body h2{color:#bfe3d2}
+.card-body p{margin:0 0 20px;color:var(--muted);flex:1}
+.go{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:14px;background:var(--surface2);color:var(--green-d);font-weight:800;text-decoration:none;transition:.25s}
+.go svg{width:18px;height:18px;transition:transform .25s}
+.go:hover{background:var(--green);color:#fff}
+.go:hover svg{transform:translateX(4px)}
+.go.disabled{color:var(--muted);cursor:not-allowed;border:2px dashed var(--line);background:transparent}
+.timeline{position:relative;margin:10px 0 10px 14px;padding-left:34px;border-left:3px dashed var(--green)}
+.tl-item{position:relative;margin-bottom:26px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 24px}
+.tl-item::before{content:"";position:absolute;left:-45px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--orange);border:4px solid var(--bg)}
+.tl-date{font-weight:800;color:var(--orange);letter-spacing:1px}
+.tl-item h2{margin:2px 0 6px;font-size:1.3rem;color:var(--navy)}
+[data-theme="dark"] .tl-item h2{color:#bfe3d2}
+.tl-item p{margin:0 0 12px;color:var(--muted)}
+.tl-item .go{display:inline-flex;gap:10px}
+.empty{text-align:center;color:var(--muted);padding:60px 20px;background:var(--surface);border-radius:var(--radius)}
+footer{margin-top:60px;background:linear-gradient(90deg,var(--navy2),var(--navy));color:#b3cde3;text-align:center;padding:34px 20px}
+footer a{color:#7fd8b4;font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.to-top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:var(--orange);color:#fff;cursor:pointer;display:none;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:40}
+.to-top svg{width:22px;height:22px}
+.to-top.show{display:grid}
+@media(max-width:640px){.hero-in{padding:52px 18px 44px}.grid{grid-template-columns:1fr}.topbar nav a{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-light text-dark font-sans antialiased min-h-screen flex flex-col">
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../index.html" aria-label="返回探索誌首頁">
+<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke="#17b978" stroke-width="3"/><path d="M32 16 L26.5 26.5 L16 32 L21.5 21.5 Z" fill="#ff6e40"/><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>
+探索誌</a>
+<nav aria-label="主導覽">
+<a href="../index.html">首頁</a>
+<a href="../AI-tools/index.html">科技焦點</a>
+<a class="on" href="./index.html" aria-current="page">旅遊足跡</a>
+<a href="https://muse.ai/s/mei-ri-san-song-yi-tang-xmz72xixr09xsxi2/j11p7zL0nknpNwRFfN9BY2cZ95CyZwQ7JpxCC6h4J2I" target="_blank" rel="noopener noreferrer">美食饗宴</a>
+<button class="icon-btn" id="themeBtn" type="button" aria-label="切換深色或淺色模式">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+</button>
+</nav></div></header>
 
-    <div class="container mx-auto px-4 py-12 max-w-7xl flex-grow"> <header class="text-center mb-16 space-y-2">
-            <div class="inline-block p-2 px-4 rounded-full bg-slate-100 text-slate-600 text-sm font-semibold tracking-wide mb-2">
-                TRAVEL LOGS
-            </div>
-            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-kyushu via-guilin to-phuket text-transparent bg-clip-text pb-2">
-                旅遊探索與記錄
-            </h1>
-            <p class="text-slate text-lg">記錄世界的美好，分享旅途的感動</p>
-        </header>
+<section class="hero">
+<svg class="hero-art" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.6">
+<path d="M-40 420 C220 340 360 460 600 370 S1000 240 1260 320"/>
+<path d="M-40 330 C180 260 300 370 540 290 S960 160 1260 230"/>
+<path d="M-40 240 C240 180 420 280 680 200 S1040 90 1260 140"/>
+<circle cx="140" cy="90" r="42"/><circle cx="140" cy="90" r="78"/><circle cx="140" cy="90" r="114"/>
+</g>
+<path class="route" d="M110 370 C320 220 500 340 680 225 S990 100 1090 140" fill="none" stroke="#ff6e40" stroke-width="3" stroke-linecap="round"/>
+<circle cx="110" cy="370" r="7" fill="#17b978" stroke="#fff" stroke-width="2.5"/>
+<circle class="pulse" cx="1090" cy="140" r="10" fill="none" stroke="#ff6e40" stroke-width="2.5"/>
+<circle cx="1090" cy="140" r="7" fill="#ff6e40" stroke="#fff" stroke-width="2.5"/>
+<g fill="rgba(255,255,255,.8)" font-size="15"><text x="82" y="405">香港</text><text x="1052" y="112">下一站</text></g>
+</svg>
+<div class="hero-in">
+<div class="eyebrow">TRAVEL LOGS · 旅遊足跡</div>
+<h1>旅遊探索與記錄</h1>
+<p>記錄世界的美好，分享旅途的感動。由九州溫泉到桂林山水，由安達曼海到張家界奇峰，每一站都係一段故事。</p>
+<div class="stats">
+<div class="stat"><b id="statDest">8</b><span>目的地</span></div>
+<div class="stat"><b id="statCountry">3</b><span>國家／地區</span></div>
+<div class="stat"><b id="statLog">6</b><span>篇遊記</span></div>
+<div class="stat"><b>2025</b><span>足跡起點</span></div>
+</div>
+</div></section>
 
-        <main class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <article class="group bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 flex flex-col h-full">
-                <div class="h-64 overflow-hidden relative bg-gray-200">
-                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWldJqVsgN60rkCX9m1v3YAgobkjhp03tp_trLJAiqSdhkKCXqxfyrMlDYUGEOMrFYxHdnJn-T8eCzxN1zCwzJ6h_rA_VVloaQZUvOGutsjLtOCnF_q01W6SIW_Oco1yaW16fy53=w408-h271-k-no" 
-                         alt="日本九州風景" 
-                         loading="lazy"
-                         onload="this.classList.add('loaded')"
-                         class="loading w-full h-full object-cover group-hover:scale-110">
-                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-kyushu font-bold text-sm shadow-sm">
-                        <i class="ri-map-pin-line align-middle"></i> 日本 · 九州
-                    </div>
-                </div>
+<main>
+<div class="toolbar">
+<label class="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+<input id="q" type="search" placeholder="搜尋目的地、景點、關鍵字…（撳 / 快速聚焦）" aria-label="搜尋目的地">
+</label>
+<div class="chips" role="group" aria-label="按國家篩選">
+<button class="chip on" type="button" data-country="全部">全部</button>
+<button class="chip" type="button" data-country="日本">日本</button>
+<button class="chip" type="button" data-country="中國">中國</button>
+<button class="chip" type="button" data-country="泰國">泰國</button>
+<button class="chip" type="button" data-country="收藏">我的收藏</button>
+</div>
+<select id="sort" aria-label="排序方式">
+<option value="default">預設排序</option>
+<option value="new">日期：新至舊</option>
+<option value="old">日期：舊至新</option>
+<option value="name">名稱排序</option>
+</select>
+<div class="view-toggle" role="group" aria-label="顯示方式">
+<button type="button" id="viewCard" class="on">卡片</button>
+<button type="button" id="viewTl">時間線</button>
+</div>
+</div>
+<p class="result-note" id="note" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+<div class="timeline" id="timeline" hidden></div>
+<div class="empty" id="empty" hidden>搵唔到符合嘅目的地，試下其他關鍵字。</div>
+</main>
 
-                <div class="p-8 flex flex-col flex-grow">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-kyushu transition-colors">
-                        九州環島之旅
-                    </h2>
-                    
-                    <p class="text-slate mb-6 leading-relaxed flex-grow">
-                        九州是日本四大島之一，擁有豐富的自然景觀。從別府的溫泉地獄到阿蘇山的壯闊火山口，這裡充滿了獨特的文化遺產與美食。
-                    </p>
-                    
-                    <div class="pt-6 border-t border-gray-100">
-                        <a href="https://lslkenneth0710.github.io/web/Travel/Kyushu2025.html" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center justify-between w-full px-4 py-3 bg-red-50 text-kyushu rounded-xl hover:bg-kyushu hover:text-white transition-all font-medium group/btn">
-                            <span>瀏覽遊記 (2025 Aug)</span>
-                            <i class="ri-arrow-right-line group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
+<footer>
+<p>©探索誌．保留所有權利 | By lslkenneth 2001-2026</p>
+<p>景點相片來自 Wikimedia Commons 攝影者（CC 授權），圖死自動換後備圖。</p>
+<p><a href="../index.html">返回首頁</a> · <a href="https://lslkenneth.neocities.org/" target="_blank" rel="noopener noreferrer">Neocities 主站</a></p>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="返回頂部">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+</button>
 
-            <article class="group bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 flex flex-col h-full">
-                <div class="h-64 overflow-hidden relative bg-gray-200">
-                    <img src="https://blog.travel4u.com.tw/wp-content/uploads/2020/04/%E4%B8%AD%E5%9C%8B_%E5%BB%A3%E8%A5%BF_%E6%A1%82%E6%9E%97_%E9%99%BD%E6%9C%94-1-1.jpg" 
-                         alt="中國桂林" 
-                         loading="lazy"
-                         onload="this.classList.add('loaded')"
-                         class="loading w-full h-full object-cover group-hover:scale-110">
-                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-guilin font-bold text-sm shadow-sm">
-                        <i class="ri-map-pin-line align-middle"></i> 中國 · 桂林
-                    </div>
-                </div>
-
-                <div class="p-8 flex flex-col flex-grow">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-guilin transition-colors">
-                        桂林山水甲天下
-                    </h2>
-                    
-                    <p class="text-slate mb-6 leading-relaxed flex-grow">
-                        位於廣西壯族自治區，以獨特的喀斯特地貌聞名於世。乘船遊覽灕江，彷彿置身於一幅延綿不斷的水墨畫卷之中。
-                    </p>
-                    
-                    <div class="pt-6 border-t border-gray-100">
-                        <a href="https://lslkenneth.neocities.org/Guilin" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center justify-between w-full px-4 py-3 bg-blue-50 text-guilin rounded-xl hover:bg-guilin hover:text-white transition-all font-medium group/btn">
-                            <span>瀏覽遊記 (2026 Apr)</span>
-                            <i class="ri-arrow-right-line group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="group bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 flex flex-col h-full">
-                <div class="h-64 overflow-hidden relative bg-gray-200">
-                    <img src="https://hips.hearstapps.com/hmg-prod/images/elm020118fobjetsetter-007-1519678236.jpg" 
-                         alt="泰國布吉島" 
-                         loading="lazy"
-                         onload="this.classList.add('loaded')"
-                         class="loading w-full h-full object-cover group-hover:scale-110">
-                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-phuket font-bold text-sm shadow-sm">
-                        <i class="ri-map-pin-line align-middle"></i> 泰國 · 布吉
-                    </div>
-                </div>
-
-                <div class="p-8 flex flex-col flex-grow">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-phuket transition-colors">
-                        安達曼海的珍珠
-                    </h2>
-                    
-                    <p class="text-slate mb-6 leading-relaxed flex-grow">
-                        探索斯米蘭群島的果凍海與攀牙灣的奇岩異石。在神仙半島欣賞絕美日落，體驗熱帶島嶼的陽光、海灘與美食盛宴。
-                    </p>
-                    
-                    <div class="pt-6 border-t border-gray-100">
-                        <a href="https://lslkenneth0710.github.io/web/Travel/Bangkok2026.html" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center justify-between w-full px-4 py-3 bg-teal-50 text-phuket rounded-xl hover:bg-phuket hover:text-white transition-all font-medium group/btn">
-                            <span>瀏覽遊記 ()</span>
-                            <i class="ri-arrow-right-line group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
-            
-            <article class="group bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 flex flex-col h-full">
-                <div class="h-64 overflow-hidden relative bg-gray-200">
-                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm1avF3OnSX0a-NTjBdbBVTNQ7xejPUEUjymi1v-FT8itWqBumYaZVZ2s8OfTi6TGt0DGI0XrIbc3l40AvTypY6--AkOA9su366VDUsxxrP2PWGoBVvS0loE3RsCyYlLA9wRXUC=w408-h288-k-no" 
-                         alt="泰國曼谷" 
-                         loading="lazy"
-                         onload="this.classList.add('loaded')"
-                         class="loading w-full h-full object-cover group-hover:scale-110">
-                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-phuket font-bold text-sm shadow-sm">
-                        <i class="ri-map-pin-line align-middle"></i> 泰國 · 曼谷 、 北碧 、 芭達雅
-                    </div>
-                </div>
-
-                <div class="p-8 flex flex-col flex-grow">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-phuket transition-colors">
-                        曼谷 、 北碧 、 芭達雅
-                    </h2>
-                    
-                    <p class="text-slate mb-6 leading-relaxed flex-grow">
-                        探索斯米蘭群島的果凍海與攀牙灣的奇岩異石。在神仙半島欣賞絕美日落，體驗熱帶島嶼的陽光、海灘與美食盛宴。
-                    </p>
-                    
-                    <div class="pt-6 border-t border-gray-100">
-                        <a href="https://lslkenneth0710.github.io/web/Travel/Bangkok2026.html" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center justify-between w-full px-4 py-3 bg-teal-50 text-phuket rounded-xl hover:bg-phuket hover:text-white transition-all font-medium group/btn">
-                            <span>瀏覽遊記 (2026 Aug)</span>
-                            <i class="ri-arrow-right-line group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
-			
-			      <article class="group bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 flex flex-col h-full">
-                <div class="h-64 overflow-hidden relative bg-gray-200">
-                    <img src="https://lh3.googleusercontent.com/d/1cTSi7Q7x0fN5MsHZ2FKbYr_e8OP0EqCY" 
-                         alt="中國西安" 
-                         loading="lazy"
-                         onload="this.classList.add('loaded')"
-                         class="loading w-full h-full object-cover group-hover:scale-110">
-                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-guilin font-bold text-sm shadow-sm">
-                        <i class="ri-map-pin-line align-middle"></i> 中國 · 西安
-                    </div>
-                </div>
-
-                <div class="p-8 flex flex-col flex-grow">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-guilin transition-colors">
-                        秦始皇陵博物院
-                    </h2>
-                    
-                    <p class="text-slate mb-6 leading-relaxed flex-grow">
-                        被譽為世界四大古都，中華文明的發祥地和絲綢之路的起點，擁有極其深厚的歷史文化底蘊。
-                    </p>
-                    
-                    <div class="pt-6 border-t border-gray-100">
-                        <a href="https://lslkenneth.neocities.org/" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center justify-between w-full px-4 py-3 bg-teal-50 text-guilin rounded-xl hover:bg-guilin hover:text-white transition-all font-medium group/btn">
-                            <span>瀏覽遊記 ()</span>
-                            <i class="ri-arrow-right-line group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
-            
-            <article class="group bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 flex flex-col h-full">
-                <div class="h-64 overflow-hidden relative bg-gray-200">
-                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWk3dBubu3C8dk7arjXDq0axZMX23IamKVCl8XlTnHLDQH3lwgdesv_tqqTY_GLRwn5WFR5UuN2dXsOyvkG8TmYBnFbH3llvk5HJN_m9IKHO_d0BAxH5jszgiZv75VwfO6D4J-0Lrg=w408-h272-k-no" 
-                         alt="中國韶關" 
-                         loading="lazy"
-                         onload="this.classList.add('loaded')"
-                         class="loading w-full h-full object-cover group-hover:scale-110">
-                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-guilin font-bold text-sm shadow-sm">
-                        <i class="ri-map-pin-line align-middle"></i> 中國 · 韶關
-                    </div>
-                </div>
-
-                <div class="p-8 flex flex-col flex-grow">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-guilin transition-colors">
-                        丹霞山·紅石公園
-                    </h2>
-                    
-                    <p class="text-slate mb-6 leading-relaxed flex-grow">
-                        丹霞山是世界級的地質公園，以「色若渥丹，燦如明霞」而著稱，是丹霞地形的典型代表。
-                    </p>
-                    
-                    <div class="pt-6 border-t border-gray-100">
-                        <a href="https://lslkenneth.neocities.org/Shaoguan" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center justify-between w-full px-4 py-3 bg-blue-50 text-guilin rounded-xl hover:bg-guilin hover:text-white transition-all font-medium group/btn">
-                            <span>瀏覽遊記 ()</span>
-                            <i class="ri-arrow-right-line group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
-			
-		    <article class="group bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 flex flex-col h-full">
-                <div class="h-64 overflow-hidden relative bg-gray-200">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/20230206_Guangji_Bridge_02.jpg/1280px-20230206_Guangji_Bridge_02.jpg" 
-                         alt="中國潮汕" 
-                         loading="lazy"
-                         onload="this.classList.add('loaded')"
-                         class="loading w-full h-full object-cover group-hover:scale-110">
-                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-guilin font-bold text-sm shadow-sm">
-                        <i class="ri-map-pin-line align-middle"></i> 中國 · 潮汕
-                    </div>
-                </div>
-
-                <div class="p-8 flex flex-col flex-grow">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-guilin transition-colors">
-                        廣濟橋·中國四大古橋之一
-                    </h2>
-                    
-                    <p class="text-slate mb-6 leading-relaxed flex-grow">
-                        潮汕是一個擁有深厚歷史底蘊和獨特文化的地區，其地理、人緣、文化和經濟都緊密相連。有潮汕牛肉火鍋、滷味等。 
-                    </p>
-                    
-                    <div class="pt-6 border-t border-gray-100">
-                        <a href="https://lslkenneth.neocities.org/Chaoshan" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center justify-between w-full px-4 py-3 bg-blue-50 text-guilin rounded-xl hover:bg-guilin hover:text-white transition-all font-medium group/btn">
-                            <span>瀏覽遊記 ()</span>
-                            <i class="ri-arrow-right-line group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-            </article><article class="group bg-white rounded-2xl overflow-hidden shadow-lg card-hover border border-gray-100 flex flex-col h-full">
-                <div class="h-64 overflow-hidden relative bg-gray-200">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg/1280px-Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg" 
-                         alt="中國張家界" 
-                         loading="lazy"
-                         onload="this.classList.add('loaded')"
-                         class="loading w-full h-full object-cover group-hover:scale-110">
-                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-guilin font-bold text-sm shadow-sm">
-                        <i class="ri-map-pin-line align-middle"></i> 中國 · 張家界
-                    </div>
-                </div>
-
-                <div class="p-8 flex flex-col flex-grow">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-guilin transition-colors">
-                        天門山·普光禪寺
-                    </h2>
-                    
-                    <p class="text-slate mb-6 leading-relaxed flex-grow">
-                        張家界是著名的旅遊城市，素有「奇峰三千，秀水八百」的美譽，武陵源砂岩峰林地貌景觀為世所罕見。
-                    </p>
-                    
-                    <div class="pt-6 border-t border-gray-100">
-                        <a href="https://lslkenneth.neocities.org/Zhangjiajie" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-flex items-center justify-between w-full px-4 py-3 bg-blue-50 text-guilin rounded-xl hover:bg-guilin hover:text-white transition-all font-medium group/btn">
-                            <span>瀏覽遊記 (2025 Dec)</span>
-                            <i class="ri-arrow-right-line group-hover/btn:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-        </main>
-
-        <footer class="mt-20 py-8 text-center border-t border-gray-200">
-            <p class="text-slate text-sm font-medium">
-                © 2023-2025 Kenneth LENG. All rights reserved.
-            </p>
-            <p class="text-xs text-gray-400 mt-2">V1.0.3 Updated</p>
-			<p class="text-xs text-gray-50 mt-2">AI Generator : 編寫一個完整的HTML,日期為2025年12月22日至2025年12月29日香港到中國西安旅遊行程(2位成人,一位10歲小孩、一位8歲小孩), 
-去程12月22日坐飛機香港22:30到布吉01:30,回程12月29日坐飛機布吉02:30到香港07:00,
-參考價格為HKD預算每位成人5000，每位小孩2500。每地點需要詳細說明及每天的詳細行程(每天活動時間為08:00-22:30)。
-行程包括景點、交通（距離、時間、費用）、每日住宿推薦至小六間（與國各景點的距離、價錢、家庭房、連通房或寬敞套房）、
-早餐至小十個（酒店、推介）、晚餐至小十個（酒店、推介）、午餐至小十個（酒店、推介）、美食介紹至小二十個、網紅打卡點至小十個、至小五個國家公園。
-請以香港繁體中文回答</p>
-        </footer>
-    </div>
-
+<script>
+"use strict";
+var DEST=[
+{id:"kyushu",country:"日本",place:"九州",title:"九州環島之旅",date:"2025-08",dateLabel:"2025 Aug",scene:"volcano",c1:"#f6c177",c2:"#e63946",
+ desc:"九州是日本四大島之一，擁有豐富的自然景觀。從別府的溫泉地獄到阿蘇山的壯闊火山口，這裡充滿了獨特的文化遺產與美食。",
+ link:"https://lslkenneth0710.github.io/web/Travel/Kyushu2025.html",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Mt.Aso_and_caldera01.jpg?width=900",img2:"https://commons.wikimedia.org/wiki/Special:FilePath/Japan_Kyushu,_steaming_Beppu_01.jpg?width=900",alt:"阿蘇山火山口與破火山口",kw:"日本 九州 別府 溫泉 阿蘇 火山 福岡"},
+{id:"guilin",country:"中國",place:"桂林",title:"桂林山水甲天下",date:"2026-04",dateLabel:"2026 Apr",scene:"karst",c1:"#a8dadc",c2:"#457b9d",
+ desc:"位於廣西壯族自治區，以獨特的喀斯特地貌聞名於世。乘船遊覽灕江，彷彿置身於一幅延綿不斷的水墨畫卷之中。",
+ link:"https://lslkenneth.neocities.org/Guilin",img:"https://commons.wikimedia.org/wiki/Special:FilePath/1_li_jiang_guilin_yangshuo_2011.jpg?width=900",img2:"https://commons.wikimedia.org/wiki/Special:FilePath/87340-Li-River_(29881879337).jpg?width=900",alt:"桂林灕江喀斯特峰林",kw:"中國 桂林 廣西 灕江 喀斯特 山水 陽朔"},
+{id:"phuket",country:"泰國",place:"布吉",title:"安達曼海的珍珠",date:"",dateLabel:"",scene:"island",c1:"#7fe7dc",c2:"#009688",
+ desc:"探索斯米蘭群島的果凍海與攀牙灣的奇岩異石。在神仙半島欣賞絕美日落，體驗熱帶島嶼的陽光、海灘與美食盛宴。",
+ link:"",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Phuket_-_Nai_Harn_Beach_008.jpg?width=900",img2:"https://commons.wikimedia.org/wiki/Special:FilePath/Banana_beach_Phuket_2017_-_01.jpg?width=900",alt:"布吉奈漢海灘",kw:"泰國 布吉 普吉 安達曼海 斯米蘭 攀牙灣 海灘 日落"},
+{id:"bangkok",country:"泰國",place:"曼谷 · 北碧 · 芭達雅",title:"曼谷、北碧、芭達雅",date:"2026-08",dateLabel:"2026 Aug",scene:"city",c1:"#ffd166",c2:"#ef476f",
+ desc:"由曼谷嘅寺廟、夜市同河畔老城出發，深入北碧嘅桂河大橋與瀑布森林，再到芭達雅嘅海灘同島嶼，一次過體驗泰國嘅繁華、歷史與海岸風光。",
+ link:"https://lslkenneth0710.github.io/web/Travel/Bangkok2026.html",img:"https://commons.wikimedia.org/wiki/Special:FilePath/View_of_the_Grand_Palace_from_the_Chao_Phraya_in_Bangkok.jpg?width=900",img2:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Grand_Palace_@_Bangkok.jpg?width=900",alt:"曼谷大皇宮與湄南河",kw:"泰國 曼谷 北碧 芭達雅 桂河 夜市 寺廟 海灘"},
+{id:"xian",country:"中國",place:"西安",title:"秦始皇陵博物院",date:"",dateLabel:"",scene:"pagoda",c1:"#e9c46a",c2:"#9c6644",
+ desc:"被譽為世界四大古都，中華文明的發祥地和絲綢之路的起點，擁有極其深厚的歷史文化底蘊。",
+ link:"",img:"https://commons.wikimedia.org/wiki/Special:FilePath/51714-Terracota-Army.jpg?width=900",img2:"https://commons.wikimedia.org/wiki/Special:FilePath/Terracotta_Army_Pit_1_-_2.jpg?width=900",alt:"西安兵馬俑",kw:"中國 西安 秦始皇 兵馬俑 古都 絲綢之路 陝西"},
+{id:"shaoguan",country:"中國",place:"韶關",title:"丹霞山·紅石公園",date:"",dateLabel:"",scene:"danxia",c1:"#ffb4a2",c2:"#c1443c",
+ desc:"丹霞山是世界級的地質公園，以「色若渥丹，燦如明霞」而著稱，是丹霞地形的典型代表。",
+ link:"https://lslkenneth.neocities.org/Shaoguan",img:"https://commons.wikimedia.org/wiki/Special:FilePath/%E4%B8%B9%E9%9C%9E%E5%B1%B1_09.jpg?width=900",img2:"https://commons.wikimedia.org/wiki/Special:FilePath/%E4%B8%B9%E9%9C%9E%E5%B1%B1_03.jpg?width=900",alt:"韶關丹霞山",kw:"中國 韶關 丹霞山 紅石 地質公園 廣東"},
+{id:"chaoshan",country:"中國",place:"潮汕",title:"廣濟橋·中國四大古橋之一",date:"",dateLabel:"",scene:"bridge",c1:"#b7e4c7",c2:"#2d6a4f",
+ desc:"潮汕是一個擁有深厚歷史底蘊和獨特文化的地區，其地理、人緣、文化和經濟都緊密相連。有潮汕牛肉火鍋、滷味等。",
+ link:"https://lslkenneth.neocities.org/Chaoshan",img:"https://commons.wikimedia.org/wiki/Special:FilePath/20230206_Guangji_Bridge_02.jpg?width=900",img2:"https://commons.wikimedia.org/wiki/Special:FilePath/20230206_Guangji_Gate_and_Guangji_Bridge.jpg?width=900",alt:"潮州廣濟橋",kw:"中國 潮汕 廣濟橋 潮州 汕頭 牛肉火鍋 滷味 美食"},
+{id:"zhangjiajie",country:"中國",place:"張家界",title:"天門山·普光禪寺",date:"2025-12",dateLabel:"2025 Dec",scene:"pillars",c1:"#cdb4db",c2:"#5a6b8c",
+ desc:"張家界是著名的旅遊城市，素有「奇峰三千，秀水八百」的美譽，武陵源砂岩峰林地貌景觀為世所罕見。",
+ link:"https://lslkenneth.neocities.org/Zhangjiajie",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Tianmen_38330-Zhangjiajie_(49047525877).jpg?width=900",img2:"https://commons.wikimedia.org/wiki/Special:FilePath/Tianmen_Mountain_Heaven_Gate_arch_Zhangjiajie.jpg?width=900",alt:"張家界天門山天門洞",kw:"中國 張家界 天門山 武陵源 奇峰 湖南"}
+];
+function sceneSVG(d){
+ var sky='<rect width="400" height="190" fill="'+d.c1+'"/><circle cx="330" cy="42" r="24" fill="rgba(255,255,255,.85)"/>';
+ var g="";
+ if(d.scene==="volcano")g='<path d="M40 190 L170 60 L215 92 L245 62 L370 190 Z" fill="'+d.c2+'"/><path d="M170 60 L215 92 L245 62 L228 108 L196 112 Z" fill="#fff" opacity=".85"/><path d="M196 112 q6 26 -4 44" stroke="#ffd166" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="70" cy="176" rx="52" ry="12" fill="#fff" opacity=".55"/><ellipse cx="330" cy="178" rx="58" ry="12" fill="#fff" opacity=".45"/>';
+ else if(d.scene==="karst")g='<path d="M20 150 Q60 40 105 150 Z M95 150 Q150 15 205 150 Z M195 150 Q245 55 295 150 Z M285 150 Q335 30 385 150 Z" fill="'+d.c2+'"/><rect y="148" width="400" height="42" fill="#2a6f97" opacity=".85"/><path d="M0 162 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" fill="none" opacity=".6" stroke-width="3"/><path d="M168 158 l44 0 -8 12 h-28 Z" fill="#5b3a29"/><rect x="186" y="140" width="4" height="18" fill="#5b3a29"/>';
+ else if(d.scene==="island")g='<rect y="118" width="400" height="72" fill="#118ab2"/><path d="M0 132 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" fill="none" opacity=".65" stroke-width="3"/><path d="M105 122 Q200 78 300 122 Q200 140 105 122Z" fill="#f4e1b6"/><path d="M200 108 q4 -34 -14 -50 M200 108 q-2 -36 16 -52 M200 108 q-26 -22 -44 -18 M200 108 q26 -24 46 -18" stroke="'+d.c2+'" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="196" y="104" width="8" height="22" fill="#7a4a2b"/>';
+ else if(d.scene==="city")g='<path d="M185 150 L200 34 L215 150 Z" fill="'+d.c2+'"/><path d="M150 150 L162 78 L174 150 Z M228 150 L240 78 L252 150 Z" fill="#b23a5e"/><rect x="30" y="104" width="42" height="62" fill="#355070"/><rect x="84" y="82" width="36" height="84" fill="#1e3d59"/><rect x="282" y="90" width="38" height="76" fill="#355070"/><rect x="330" y="112" width="44" height="54" fill="#1e3d59"/><g fill="#ffe9a8"><rect x="40" y="116" width="8" height="8"/><rect x="56" y="132" width="8" height="8"/><rect x="94" y="96" width="8" height="8"/><rect x="292" y="104" width="8" height="8"/><rect x="342" y="124" width="8" height="8"/></g><rect y="164" width="400" height="26" fill="#17324a"/>';
+ else if(d.scene==="pagoda")g='<g fill="'+d.c2+'"><path d="M160 62 h80 l14 16 h-108 Z"/><rect x="176" y="78" width="48" height="24"/><path d="M150 104 h100 l14 16 h-128 Z"/><rect x="168" y="120" width="64" height="46"/></g><rect x="196" y="30" width="8" height="34" fill="#7a4a2b"/><path d="M0 190 L90 138 L150 190 Z M250 190 L320 132 L400 190 Z" fill="#8a5a3b" opacity=".75"/><rect y="172" width="400" height="18" fill="#6b4226"/>';
+ else if(d.scene==="danxia")g='<path d="M0 190 L0 110 L90 78 L150 112 L150 190 Z" fill="'+d.c2+'"/><path d="M130 190 L190 52 L300 52 L345 190 Z" fill="#a63a34"/><path d="M190 52 L300 52 L282 84 L208 84 Z" fill="#e07a5f"/><path d="M320 190 L360 118 L400 140 L400 190 Z" fill="'+d.c2+'"/><path d="M0 132 h150 M160 118 h160" stroke="rgba(255,255,255,.35)" stroke-width="5"/>';
+ else if(d.scene==="bridge")g='<rect y="140" width="400" height="50" fill="#40916c" opacity=".8"/><path d="M0 138 Q100 96 200 132 T400 128" stroke="#7a4a2b" stroke-width="12" fill="none"/><g fill="#5b3a29"><rect x="52" y="122" width="12" height="42"/><rect x="132" y="110" width="12" height="54"/><rect x="252" y="110" width="12" height="54"/><rect x="332" y="120" width="12" height="44"/></g><g fill="#1b4332"><path d="M176 116 l24 -26 24 26 Z"/><rect x="188" y="114" width="24" height="22"/></g><path d="M0 162 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" fill="none" opacity=".6" stroke-width="3"/>';
+ else g='<g fill="'+d.c2+'"><path d="M36 190 L52 58 L82 58 L92 190 Z"/><path d="M108 190 L128 26 L164 26 L178 190 Z"/><path d="M196 190 L212 74 L244 74 L254 190 Z"/><path d="M272 190 L292 40 L328 40 L342 190 Z"/></g><g fill="#74c69d"><ellipse cx="67" cy="56" rx="26" ry="10"/><ellipse cx="146" cy="24" rx="30" ry="11"/><ellipse cx="228" cy="72" rx="26" ry="10"/><ellipse cx="310" cy="38" rx="30" ry="11"/></g><path d="M0 128 q100 -26 200 0 t200 0 v62 H0Z" fill="#fff" opacity=".28"/>';
+ return '<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+d.country+' '+d.place+' 風景插畫">'+sky+g+'</svg>';
+}
+var favs=[];
+try{favs=JSON.parse(localStorage.getItem("travel-favs")||"[]")}catch(e){favs=[]}
+var country="全部",view="card";
+var grid=document.getElementById("grid"),tl=document.getElementById("timeline"),empty=document.getElementById("empty"),note=document.getElementById("note");
+function starSVG(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg>'}
+function arrowSVG(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'}
+function goHTML(d){
+ if(d.link)return '<a class="go" href="'+d.link+'" target="_blank" rel="noopener noreferrer"><span>瀏覽遊記'+(d.dateLabel?' ('+d.dateLabel+')':'')+'</span>'+arrowSVG()+'</a>';
+ return '<span class="go disabled" aria-disabled="true"><span>遊記整理中 · 即將推出</span></span>';
+}
+function currentList(){
+ var q=document.getElementById("q").value.trim().toLowerCase();
+ var list=DEST.filter(function(d){
+  if(country==="收藏"&&favs.indexOf(d.id)<0)return false;
+  if(country!=="全部"&&country!=="收藏"&&d.country!==country)return false;
+  if(q&&(d.country+d.place+d.title+d.desc+d.kw).toLowerCase().indexOf(q)<0)return false;
+  return true;
+ });
+ var s=document.getElementById("sort").value;
+ if(s==="new"||s==="old")list.sort(function(a,b){
+   if(!a.date&&!b.date)return 0;if(!a.date)return 1;if(!b.date)return -1;
+   return s==="new"?b.date.localeCompare(a.date):a.date.localeCompare(b.date);});
+ else if(s==="name")list.sort(function(a,b){return a.place.localeCompare(b.place,"zh-Hant")});
+ return list;
+}
+function render(){
+ var list=currentList();
+ note.textContent="顯示 "+list.length+" / "+DEST.length+" 個目的地"+(country!=="全部"?" · "+country:"");
+ empty.hidden=list.length>0;
+ grid.hidden=view!=="card";tl.hidden=view!=="timeline";
+ grid.innerHTML=list.map(function(d){
+  var fav=favs.indexOf(d.id)>=0;
+  return '<article class="card"><div class="scene">'+sceneSVG(d)+
+   '<img src="'+d.img+'" alt="'+d.alt+'" loading="lazy" onerror="if(this.dataset.fb){this.remove()}else{this.dataset.fb=1;this.src=\''+d.img2+'\'}">'+
+   '<span class="credit">'+d.alt+' · Wikimedia Commons</span>'+
+   '<div class="badges"><span class="badge">'+d.country+' · '+d.place+'</span>'+
+   (d.dateLabel?'<span class="badge date">'+d.dateLabel+'</span>':'')+'</div>'+
+   '<button class="pin'+(fav?' fav':'')+'" type="button" data-fav="'+d.id+'" aria-pressed="'+fav+'" aria-label="收藏 '+d.place+'">'+starSVG()+'</button></div>'+
+   '<div class="card-body"><h2>'+d.title+'</h2><p>'+d.desc+'</p>'+goHTML(d)+'</div></article>';
+ }).join("");
+ var tlList=list.slice().sort(function(a,b){
+   if(!a.date&&!b.date)return 0;if(!a.date)return 1;if(!b.date)return -1;
+   return b.date.localeCompare(a.date);});
+ tl.innerHTML=tlList.map(function(d){
+  return '<article class="tl-item"><div class="tl-date">'+(d.dateLabel||"日期待定")+' · '+d.country+' · '+d.place+'</div>'+
+   '<h2>'+d.title+'</h2><p>'+d.desc+'</p>'+goHTML(d)+'</article>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=btn.getAttribute("data-fav"),i=favs.indexOf(id);
+   if(i>=0)favs.splice(i,1);else favs.push(id);
+   try{localStorage.setItem("travel-favs",JSON.stringify(favs))}catch(e){}
+   render();
+  });
+ });
+}
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(ch){
+ ch.addEventListener("click",function(){
+  country=ch.getAttribute("data-country");
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c===ch)});
+  render();
+ });
+});
+function setView(v){
+ view=v;
+ document.getElementById("viewCard").classList.toggle("on",v==="card");
+ document.getElementById("viewTl").classList.toggle("on",v==="timeline");
+ render();
+}
+document.getElementById("viewCard").addEventListener("click",function(){setView("card")});
+document.getElementById("viewTl").addEventListener("click",function(){setView("timeline")});
+document.addEventListener("keydown",function(e){
+ if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();document.getElementById("q").focus()}
+ if(e.key==="Escape"){document.getElementById("q").value="";render()}
+});
+var themeBtn=document.getElementById("themeBtn");
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("travel-theme",t)}catch(e){}}
+var savedTheme="";try{savedTheme=localStorage.getItem("travel-theme")||""}catch(e){}
+applyTheme(savedTheme||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+themeBtn.addEventListener("click",function(){
+ applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+});
+var toTop=document.getElementById("toTop");
+window.addEventListener("scroll",function(){toTop.classList.toggle("show",window.scrollY>500)});
+toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("statDest").textContent=DEST.length;
+document.getElementById("statCountry").textContent=DEST.reduce(function(a,d){if(a.indexOf(d.country)<0)a.push(d.country);return a},[]).length;
+document.getElementById("statLog").textContent=DEST.filter(function(d){return d.link}).length;
+render();
+</script>
 </body>
 </html>
