@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>個人工具頁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#edf1ec; --bg2:#e2eae0; --surface:#fbfcf9; --surface2:#f1f5ef;
+    --ink:#1c2a24; --muted:#5d6f66; --border:#d5dfd2;
+    --accent:#d94f26; --accent-ink:#fff7f2; --teal:#14707a; --gold:#a87b14; --plum:#7a4a72;
+    --teal-bg:#e0efef; --accent-bg:#fbe7dd; --gold-bg:#f4ecd4; --plum-bg:#efe3ee;
+    --shadow:0 10px 30px rgba(28,42,36,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101613; --bg2:#141c17; --surface:#18201b; --surface2:#1e2821;
+      --ink:#eef3ee; --muted:#a3b3a8; --border:#2b382f;
+      --accent:#ff7a4d; --accent-ink:#241109; --teal:#4fc3cf; --gold:#e0b84f; --plum:#d09ac6;
+      --teal-bg:#17333a; --accent-bg:#3a2115; --gold-bg:#36300f; --plum-bg:#33202f;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans TC",-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+    background:
+      radial-gradient(900px 420px at 85% -80px, var(--bg2), transparent 65%),
+      var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    line-height:1.55;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+  h1,h2,.serif{font-family:"Noto Serif TC","PingFang HK",serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:8px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;
+    padding:38px 4px 22px;position:relative;
+  }
+  .hero-main{display:flex;gap:18px;align-items:flex-start;min-width:min(100%,320px)}
+  .seal{
+    flex:none;width:58px;height:58px;border-radius:12px;background:var(--accent);color:#fff8f2;
+    display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;
+    font-size:19px;line-height:1.15;letter-spacing:2px;writing-mode:vertical-rl;
+    box-shadow:var(--shadow);transform:rotate(-3deg);
+  }
+  .hero h1{margin:0;font-size:clamp(30px,5.4vw,46px);font-weight:900;line-height:1.2;letter-spacing:.01em}
+  .hero .sub{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .clockbox{text-align:right}
+  .clock{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;
+    font-size:clamp(38px,7vw,60px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  }
+  .clock .sec{color:var(--accent);font-size:.52em}
+  .dateline{color:var(--muted);margin-top:8px;font-size:15px}
+  .yearbar{margin-top:12px;min-width:min(320px,80vw)}
+  .yearbar .track{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
+  .yearbar .fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));border-radius:99px;transition:width .6s ease}
+  .yearbar .cap{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:5px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:20;display:flex;gap:8px;flex-wrap:wrap;
+    padding:12px 0;background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .nav a{
+    text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--border);
+    padding:9px 15px;border-radius:99px;font-size:14px;font-weight:700;min-height:40px;
+    display:inline-flex;align-items:center;transition:border-color .15s,transform .15s;
+  }
+  .nav a:hover{border-color:var(--accent);transform:translateY(-1px)}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);scroll-margin-top:76px;min-width:0;
+  }
+  .card.wide{grid-column:span 2}
+  .card-head{display:flex;gap:13px;align-items:center;margin-bottom:6px}
+  .icon{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center}
+  .icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .icon.teal{background:var(--teal-bg);color:var(--teal)}
+  .icon.accent{background:var(--accent-bg);color:var(--accent)}
+  .icon.gold{background:var(--gold-bg);color:var(--gold)}
+  .icon.plum{background:var(--plum-bg);color:var(--plum)}
+  .card h2{margin:0;font-size:21px;font-weight:900}
+  .card .desc{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+
+  label.field{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px}
+  input[type=text],input[type=number],input[type=date],select,textarea{
+    width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+    padding:11px 13px;min-height:46px;font-size:16px;
+  }
+  textarea{resize:vertical;line-height:1.6}
+  input[type=range]{width:100%;accent-color:var(--accent);min-height:40px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>*{flex:1;min-width:120px}
+  .row>.shrink{flex:none;min-width:0}
+
+  .btn{
+    border:1px solid var(--border);background:var(--surface2);color:var(--ink);
+    border-radius:12px;padding:11px 18px;font-weight:700;min-height:46px;font-size:15px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    transition:transform .12s,border-color .12s,background .12s;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.teal{background:var(--teal);border-color:var(--teal);color:#f2fbfc}
+  @media (prefers-color-scheme: dark){.btn.teal{color:#0b2226}}
+  .btn.small{padding:8px 13px;min-height:40px;font-size:13.5px;border-radius:10px}
+  .btn[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .output{
+    background:var(--surface2);border:1px dashed var(--border);border-radius:12px;
+    padding:13px 15px;margin-top:14px;word-break:break-all;
+  }
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:14px}
+  .stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+  .stat .k{font-size:12px;color:var(--muted);font-weight:700}
+  .stat .v{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;word-break:break-all}
+  .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  .error{color:var(--accent);font-weight:700}
+
+  /* QR */
+  .qr-flex{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px}
+  .qr-left{flex:1 1 380px;min-width:min(100%,300px)}
+  .qr-right{flex:none;text-align:center;margin:0 auto}
+  .qr-frame{
+    background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;
+    display:inline-block;box-shadow:var(--shadow);line-height:0;
+  }
+  .qr-frame canvas{width:228px;height:228px;max-width:70vw;max-height:70vw}
+  .qr-cap{color:var(--muted);font-size:13px;margin-top:10px;max-width:260px;word-break:break-all}
+
+  /* password */
+  .pw-out{font-size:clamp(16px,3.4vw,21px);letter-spacing:.04em;min-height:58px;display:flex;align-items:center}
+  .meter{height:9px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;margin-top:12px}
+  .meter>div{height:100%;width:0;border-radius:99px;transition:width .35s ease,background .35s}
+  .checks{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .checks label{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface2);
+    border:1px solid var(--border);border-radius:99px;padding:9px 15px;min-height:42px;
+    font-weight:700;font-size:14px;cursor:pointer;
+  }
+  .checks input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+  .lenval{font-weight:900;color:var(--accent)}
+
+  /* timer */
+  .bigtime{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;text-align:center;
+    font-size:clamp(44px,9vw,64px);line-height:1.1;font-variant-numeric:tabular-nums;margin:10px 0 2px;
+  }
+  .bigtime.done{color:var(--accent);animation:pulse .5s ease 6 alternate}
+  @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.05)}}
+  @media (prefers-reduced-motion: reduce){.bigtime.done{animation:none}html{scroll-behavior:auto}}
+  .laps{margin:12px 0 0;padding:0;list-style:none;max-height:150px;overflow:auto}
+  .laps li{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+  .laps li:last-child{border-bottom:none}
+
+  /* random + color */
+  .pick-result{
+    text-align:center;font-family:"Noto Serif TC",serif;font-weight:900;
+    font-size:clamp(26px,6vw,38px);min-height:58px;display:grid;place-items:center;margin-top:8px;
+  }
+  .dice{display:flex;gap:12px;justify-content:center;margin-top:6px}
+  .die{
+    width:62px;height:62px;border-radius:15px;background:var(--surface2);border:1.5px solid var(--border);
+    display:grid;place-items:center;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;
+  }
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .swatch{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--border);padding:0}
+  .color-preview{
+    border-radius:14px;padding:18px;margin-top:14px;border:1px solid var(--border);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+  }
+  .color-preview .sample{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px}
+  input[type=color]{width:100%;height:52px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);padding:5px;cursor:pointer}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);
+    border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700;font-size:13.5px;
+  }
+  .chip:hover{border-color:var(--teal)}
+
+  footer{color:var(--muted);text-align:center;font-size:13px;margin-top:34px}
+  #toast{
+    position:fixed;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:var(--ink);color:var(--surface);padding:12px 22px;border-radius:99px;
+    font-weight:700;font-size:14.5px;box-shadow:var(--shadow);z-index:50;
+    transition:opacity .25s,transform .25s;max-width:90vw;text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .card.wide{grid-column:span 1}
+    .clockbox{text-align:left}
+    .hero{padding-top:26px}
+    .card{padding:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-main">
+      <div class="seal" aria-hidden="true">工具</div>
+      <div>
+        <h1 id="greeting">你好，佬大</h1>
+        <p class="sub">日常要用嘅小工具，全部放晒喺呢一頁。</p>
+      </div>
+    </div>
+    <div class="clockbox">
+      <div class="clock" id="clock">--:--<span class="sec">:--</span></div>
+      <div class="dateline" id="dateline">香港時間</div>
+      <div class="yearbar" aria-label="今年進度">
+        <div class="track"><div class="fill" id="yearFill" style="width:0%"></div></div>
+        <div class="cap"><span id="yearDay">今年第 — 日</span><span id="yearLeft">仲有 — 日</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="工具導覽">
+    <a href="#qr">QR Code</a>
+    <a href="#password">密碼生成</a>
+    <a href="#text">文字工具</a>
+    <a href="#subnet">子網計算</a>
+    <a href="#convert">單位換算</a>
+    <a href="#timer">計時器</a>
+    <a href="#date">日期計算</a>
+    <a href="#random">隨機決定</a>
+    <a href="#color">顏色工具</a>
+  </nav>
+
+  <main class="grid">
+
+    <!-- QR -->
+    <section class="card wide" id="qr">
+      <div class="card-head">
+        <div class="icon accent"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div>
+        <div><h2>QR Code 生成器</h2><p class="desc">貼上網址或者文字，即刻生成手機相機掃到嘅 QR，仲可以下載 PNG。</p></div>
+      </div>
+      <div class="qr-flex">
+        <div class="qr-left">
+          <label class="field" for="qrText">內容（網址 / 文字 / 小程序口令都得）</label>
+          <textarea id="qrText" rows="3" placeholder="例如：https://example.com">你好，佬大！</textarea>
+          <div class="row">
+            <div>
+              <label class="field" for="qrSize">下載尺寸</label>
+              <select id="qrSize">
+                <option value="512">512 × 512</option>
+                <option value="1024" selected>1024 × 1024</option>
+                <option value="2048">2048 × 2048</option>
+              </select>
+            </div>
+            <div class="shrink">
+              <label class="field" aria-hidden="true">&nbsp;</label>
+              <button class="btn primary" id="qrDownload" type="button">下載 PNG</button>
+            </div>
+            <div class="shrink">
+              <label class="field" aria-hidden="true">&nbsp;</label>
+              <button class="btn" id="qrCopy" type="button">複製內容</button>
+            </div>
+          </div>
+          <p class="hint" id="qrHint">打字就會即時更新（QR 組件首次載入需要網絡）。提提你：如果條連結本身只限微信／美團 App 入面開，轉做 QR 都一樣要喺嗰個 App 入面掃。</p>
+        </div>
+        <div class="qr-right">
+          <div class="qr-frame"><canvas id="qrCanvas" width="684" height="684" aria-label="QR Code 預覽"></canvas></div>
+          <div class="qr-cap" id="qrCap">預覽</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Password -->
+    <section class="card" id="password">
+      <div class="card-head">
+        <div class="icon teal"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.8 9.2l2.4 2.4"/></svg></div>
+        <div><h2>密碼生成器</h2><p class="desc">用裝置嘅隨機數生成，唔會傳去任何地方。</p></div>
+      </div>
+      <div class="output mono pw-out" id="pwOut">撳下面個掣生成</div>
+      <div class="meter" aria-hidden="true"><div id="pwMeter"></div></div>
+      <p class="hint" id="pwStrength">強度：—</p>
+      <label class="field" for="pwLen">長度：<span class="lenval" id="pwLenVal">16</span> 個字元</label>
+      <input type="range" id="pwLen" min="8" max="40" value="16">
+      <div class="checks">
+        <label><input type="checkbox" id="pwUpper" checked>大寫 A–Z</label>
+        <label><input type="checkbox" id="pwLower" checked>小寫 a–z</label>
+        <label><input type="checkbox" id="pwDigit" checked>數字 0–9</label>
+        <label><input type="checkbox" id="pwSymbol" checked>符號 !@#</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" id="pwGen" type="button">生成新密碼</button>
+        <button class="btn" id="pwCopy" type="button">複製</button>
+      </div>
+    </section>
+
+    <!-- Timer -->
+    <section class="card" id="timer">
+      <div class="card-head">
+        <div class="icon gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M9.5 2.5h5M12 2.5V5"/></svg></div>
+        <div><h2>計時器</h2><p class="desc">倒數夠鐘會響；秒錶可以記圈。</p></div>
+      </div>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn small" id="tabCount" type="button" aria-pressed="true">倒數</button>
+        <button class="btn small" id="tabStop" type="button" aria-pressed="false">秒錶</button>
+      </div>
+      <div id="countPane">
+        <div class="bigtime" id="countDisplay">05:00</div>
+        <div class="btnrow" style="justify-content:center">
+          <button class="btn small" type="button" data-min="1">1 分鐘</button>
+          <button class="btn small" type="button" data-min="5">5 分鐘</button>
+          <button class="btn small" type="button" data-min="10">10 分鐘</button>
+          <button class="btn small" type="button" data-min="25">25 分鐘（番茄鐘）</button>
+        </div>
+        <div class="row">
+          <div>
+            <label class="field" for="countMin">自訂（分鐘）</label>
+            <input type="number" id="countMin" min="0" step="any" value="5">
+          </div>
+          <div class="shrink"><label class="field" aria-hidden="true">&nbsp;</label>
+            <button class="btn" id="countSet" type="button">設定</button></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" id="countToggle" type="button">開始</button>
+          <button class="btn" id="countReset" type="button">重設</button>
+        </div>
+      </div>
+      <div id="stopPane" hidden>
+        <div class="bigtime" id="stopDisplay">00:00.0</div>
+        <div class="btnrow">
+          <button class="btn primary" id="stopToggle" type="button">開始</button>
+          <button class="btn" id="stopLap" type="button">記圈</button>
+          <button class="btn" id="stopReset" type="button">重設</button>
+        </div>
+        <ul class="laps" id="lapList"></ul>
+      </div>
+    </section>
+
+    <!-- Text -->
+    <section class="card wide" id="text">
+      <div class="card-head">
+        <div class="icon plum"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></div>
+        <div><h2>文字工具箱</h2><p class="desc">貼上文字，即刻數字、轉換格式、編碼解碼。</p></div>
+      </div>
+      <label class="field" for="textIn">文字</label>
+      <textarea id="textIn" rows="4" placeholder="喺度貼上或者打字…"></textarea>
+      <div class="stats">
+        <div class="stat"><div class="k">字元（連空格）</div><div class="v" id="stChars">0</div></div>
+        <div class="stat"><div class="k">字元（不連空格）</div><div class="v" id="stNoSpace">0</div></div>
+        <div class="stat"><div class="k">中文字</div><div class="v" id="stCjk">0</div></div>
+        <div class="stat"><div class="k">英文詞</div><div class="v" id="stWords">0</div></div>
+        <div class="stat"><div class="k">行數</div><div class="v" id="stLines">0</div></div>
+        <div class="stat"><div class="k">UTF-8 位元組</div><div class="v" id="stBytes">0</div></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn small" type="button" data-op="upper">轉大寫</button>
+        <button class="btn small" type="button" data-op="lower">轉小寫</button>
+        <button class="btn small" type="button" data-op="title">每詞首字大寫</button>
+        <button class="btn small" type="button" data-op="trim">去頭尾空格</button>
+        <button class="btn small" type="button" data-op="collapse">合併多餘空格</button>
+        <button class="btn small" type="button" data-op="noline">移除換行</button>
+        <button class="btn small" type="button" data-op="urlenc">URL 編碼</button>
+        <button class="btn small" type="button" data-op="urldec">URL 解碼</button>
+        <button class="btn small" type="button" data-op="b64enc">Base64 編碼</button>
+        <button class="btn small" type="button" data-op="b64dec">Base64 解碼</button>
+        <button class="btn small teal" type="button" id="textCopy">複製結果</button>
+        <button class="btn small" type="button" id="textClear">清除</button>
+      </div>
+    </section>
+
+    <!-- Subnet -->
+    <section class="card" id="subnet">
+      <div class="card-head">
+        <div class="icon teal"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg></div>
+        <div><h2>IP 子網計算器</h2><p class="desc">入 IP 同前綴長度，計網絡地址同可用主機。</p></div>
+      </div>
+      <div class="row">
+        <div style="flex:2">
+          <label class="field" for="ipIn">IP 地址</label>
+          <input type="text" id="ipIn" class="mono" value="192.168.1.10" inputmode="decimal" autocomplete="off">
+        </div>
+        <div>
+          <label class="field" for="cidrIn">前綴 /</label>
+          <select id="cidrIn"></select>
+        </div>
+      </div>
+      <p class="hint error" id="ipError" hidden>IP 格式唔正確，請入四組 0–255 嘅數字。</p>
+      <div class="stats" id="ipStats">
+        <div class="stat"><div class="k">網絡地址</div><div class="v mono" id="ipNetwork">—</div></div>
+        <div class="stat"><div class="k">廣播地址</div><div class="v mono" id="ipBroadcast">—</div></div>
+        <div class="stat"><div class="k">子網遮罩</div><div class="v mono" id="ipMask">—</div></div>
+        <div class="stat"><div class="k">可用範圍</div><div class="v mono" id="ipRange" style="font-size:15px">—</div></div>
+        <div class="stat"><div class="k">可用主機數</div><div class="v" id="ipHosts">—</div></div>
+        <div class="stat"><div class="k">總地址數</div><div class="v" id="ipTotal">—</div></div>
+      </div>
+    </section>
+
+    <!-- Convert -->
+    <section class="card" id="convert">
+      <div class="card-head">
+        <div class="icon accent"><svg viewBox="0 0 24 24"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></div>
+        <div><h2>單位換算</h2><p class="desc">長度、重量、面積、溫度、檔案大小，仲有下載時間估算。</p></div>
+      </div>
+      <label class="field" for="convCat">類別</label>
+      <select id="convCat">
+        <option value="length">長度</option>
+        <option value="weight">重量</option>
+        <option value="area">面積</option>
+        <option value="temp">溫度</option>
+        <option value="data">檔案大小</option>
+      </select>
+      <div class="row">
+        <div>
+          <label class="field" for="convVal">數值</label>
+          <input type="number" id="convVal" step="any" value="1">
+        </div>
+        <div>
+          <label class="field" for="convFrom">由</label>
+          <select id="convFrom"></select>
+        </div>
+        <div class="shrink"><label class="field" aria-hidden="true">&nbsp;</label>
+          <button class="btn" id="convSwap" type="button" aria-label="交換單位">⇄</button></div>
+        <div>
+          <label class="field" for="convTo">換成</label>
+          <select id="convTo"></select>
+        </div>
+      </div>
+      <div class="output" id="convOut" style="font-size:19px;font-weight:900">—</div>
+
+      <label class="field">下載時間估算</label>
+      <div class="row">
+        <div>
+          <label class="field" for="dlSize" style="margin-top:0">檔案大小（GB）</label>
+          <input type="number" id="dlSize" step="any" min="0" value="10">
+        </div>
+        <div>
+          <label class="field" for="dlSpeed" style="margin-top:0">網速（Mbps）</label>
+          <input type="number" id="dlSpeed" step="any" min="0" value="500">
+        </div>
+      </div>
+      <p class="hint" id="dlOut">—</p>
+    </section>
+
+    <!-- Date -->
+    <section class="card" id="date">
+      <div class="card-head">
+        <div class="icon gold"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <div><h2>日期計算</h2><p class="desc">兩個日期相隔幾多日，或者加減日數。</p></div>
+      </div>
+      <div class="row">
+        <div>
+          <label class="field" for="dateA">開始日期</label>
+          <input type="date" id="dateA">
+        </div>
+        <div>
+          <label class="field" for="dateB">結束日期</label>
+          <input type="date" id="dateB">
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">相隔</div><div class="v" id="dateDiff">—</div></div>
+        <div class="stat"><div class="k">即係</div><div class="v" id="dateWeeks" style="font-size:16px">—</div></div>
+        <div class="stat"><div class="k">工作日（不計假期）</div><div class="v" id="dateWork">—</div></div>
+      </div>
+      <div class="row">
+        <div>
+          <label class="field" for="dateAddN">由開始日期加減（日）</label>
+          <input type="number" id="dateAddN" step="1" value="30">
+        </div>
+        <div>
+          <label class="field">結果</label>
+          <div class="output" id="dateAddOut" style="margin-top:0;font-weight:900">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Random -->
+    <section class="card" id="random">
+      <div class="card-head">
+        <div class="icon plum"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.15" fill="currentColor" stroke="none"/></svg></div>
+        <div><h2>隨機決定</h2><p class="desc">唔知食咩好？列出選項，交俾運氣。或者擲兩粒骰。</p></div>
+      </div>
+      <label class="field" for="pickIn">選項（一行一個）</label>
+      <textarea id="pickIn" rows="4">茶餐廳
+壽司
+米線
+漢堡包
+燒味飯
+自己煮</textarea>
+      <div class="pick-result" id="pickResult" aria-live="polite">？</div>
+      <div class="btnrow" style="justify-content:center">
+        <button class="btn primary" id="pickBtn" type="button">幫我揀</button>
+      </div>
+      <div class="dice" aria-label="骰子結果">
+        <div class="die" id="die1">–</div>
+        <div class="die" id="die2">–</div>
+      </div>
+      <p class="hint" id="diceSum" style="text-align:center"></p>
+      <div class="btnrow" style="justify-content:center">
+        <button class="btn" id="diceBtn" type="button">擲骰</button>
+      </div>
+    </section>
+
+    <!-- Color -->
+    <section class="card wide" id="color">
+      <div class="card-head">
+        <div class="icon accent"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><path d="M12 21c-1.6 0-2.4-1-2.4-2.2 0-1.5 1.3-2 2.8-2.3 1.2-.2 2.6-.6 2.6-2"/></svg></div>
+        <div><h2>顏色工具</h2><p class="desc">揀隻色，即刻拎 HEX / RGB / HSL，仲睇埋黑白字對比。</p></div>
+      </div>
+      <div class="row">
+        <div>
+          <label class="field" for="colorPick">揀顏色</label>
+          <input type="color" id="colorPick" value="#d94f26">
+        </div>
+        <div>
+          <label class="field" for="colorHex">HEX</label>
+          <input type="text" id="colorHex" class="mono" value="#D94F26" maxlength="7" autocomplete="off">
+        </div>
+      </div>
+      <div class="swatches" id="swatches" aria-label="常用顏色"></div>
+      <div class="color-preview" id="colorPreview">
+        <span class="sample" id="sampleDark">Aa 字體預覽</span>
+        <span class="sample" id="sampleLight">Aa 字體預覽</span>
+      </div>
+      <div class="btnrow">
+        <button class="chip mono" type="button" data-copy-color="hex">HEX <span id="cHex">#D94F26</span></button>
+        <button class="chip mono" type="button" data-copy-color="rgb">RGB <span id="cRgb">—</span></button>
+        <button class="chip mono" type="button" data-copy-color="hsl">HSL <span id="cHsl">—</span></button>
+      </div>
+      <p class="hint" id="contrastHint"></p>
+    </section>
+
+  </main>
+
+  <footer>揀啱工具，撳掣就有結果，複製即用。</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+  function copyText(text, msg){
+    function done(){ toast(msg || "已複製"); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("複製唔到，請手動選取文字"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  function fmtNum(n){
+    if (!isFinite(n)) return "—";
+    if (n !== 0 && (Math.abs(n) >= 1e12 || Math.abs(n) < 1e-6)) return n.toExponential(4);
+    var r = Math.round(n * 1e6) / 1e6;
+    return r.toLocaleString("en-US", { maximumFractionDigits: 6 });
+  }
+
+  /* ================= clock ================= */
+  function hkParts(){
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone:"Asia/Hong_Kong", year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false, weekday:"short"
+    }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function(p){ o[p.type] = p.value; });
+    if (o.hour === "24") o.hour = "00";
+    return o;
+  }
+  var WEEK = { Sun:"星期日", Mon:"星期一", Tue:"星期二", Wed:"星期三", Thu:"星期四", Fri:"星期五", Sat:"星期六" };
+  function tickClock(){
+    var p = hkParts();
+    $("clock").innerHTML = p.hour + ":" + p.minute + '<span class="sec">:' + p.second + "</span>";
+    $("dateline").textContent = p.year + " 年 " + Number(p.month) + " 月 " + Number(p.day) + " 日 · " + (WEEK[p.weekday] || "") + " · 香港時間";
+    var h = Number(p.hour);
+    $("greeting").textContent = (h < 6 ? "夜啦" : h < 12 ? "早晨" : h < 18 ? "下午好" : "晚安") + "，佬大";
+    var start = Date.UTC(Number(p.year), 0, 1);
+    var today = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day));
+    var dayOfYear = Math.round((today - start) / 86400000) + 1;
+    var leap = (Number(p.year) % 4 === 0 && Number(p.year) % 100 !== 0) || Number(p.year) % 400 === 0;
+    var total = leap ? 366 : 365;
+    $("yearFill").style.width = (dayOfYear / total * 100).toFixed(1) + "%";
+    $("yearDay").textContent = "今年第 " + dayOfYear + " 日";
+    $("yearLeft").textContent = "仲有 " + (total - dayOfYear) + " 日";
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* ================= QR ================= */
+  var qrReady = typeof window.qrcode === "function";
+  function drawQR(canvas, text, size){
+    var qr = window.qrcode(0, "M");
+    qr.addData(text);
+    qr.make();
+    var count = qr.getModuleCount();
+    var quiet = 4, total = count + quiet * 2;
+    canvas.width = size; canvas.height = size;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#1c2a24";
+    var cell = size / total;
+    for (var r = 0; r < count; r++){
+      for (var c = 0; c < count; c++){
+        if (qr.isDark(r, c)){
+          ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell),
+                       Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+    return count;
+  }
+  function renderQR(){
+    var text = $("qrText").value;
+    var cap = $("qrCap"), hint = $("qrHint");
+    if (!qrReady){
+      cap.textContent = "QR 組件載入緊…";
+      return;
+    }
+    if (!text.trim()){
+      var ctx = $("qrCanvas").getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, $("qrCanvas").width, $("qrCanvas").height);
+      cap.textContent = "入咗內容就會出 QR";
+      return;
+    }
+    try {
+      drawQR($("qrCanvas"), text, 684);
+      cap.textContent = text.length > 60 ? text.slice(0, 60) + "…" : text;
+      hint.classList.remove("error");
+    } catch(e){
+      cap.textContent = "內容太長，QR 裝唔晒，請縮短啲。";
+      hint.classList.add("error");
+    }
+  }
+  function initQRLib(){
+    if (typeof window.qrcode !== "function") return false;
+    try {
+      if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs["UTF-8"]){
+        window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs["UTF-8"];
+      }
+    } catch(e){}
+    qrReady = true; renderQR(); return true;
+  }
+  if (!initQRLib()){
+    var s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
+    s.onload = function(){ if (!initQRLib()) $("qrCap").textContent = "QR 組件載入唔到，請檢查網絡後重新整理。"; };
+    s.onerror = function(){ $("qrCap").textContent = "QR 組件載入唔到，請檢查網絡後重新整理。"; };
+    document.head.appendChild(s);
+  }
+  var qrDebounce = null;
+  $("qrText").addEventListener("input", function(){
+    clearTimeout(qrDebounce); qrDebounce = setTimeout(renderQR, 180);
+  });
+  $("qrCopy").addEventListener("click", function(){
+    if (!$("qrText").value) { toast("未有內容"); return; }
+    copyText($("qrText").value, "已複製內容");
+  });
+  $("qrDownload").addEventListener("click", function(){
+    var text = $("qrText").value;
+    if (!qrReady){ toast("QR 組件未載入好"); return; }
+    if (!text.trim()){ toast("先入內容"); return; }
+    try {
+      var size = Number($("qrSize").value);
+      var off = document.createElement("canvas");
+      drawQR(off, text, size);
+      var a = document.createElement("a");
+      a.href = off.toDataURL("image/png");
+      a.download = "qrcode-" + size + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast("已下載 QR PNG");
+    } catch(e){ toast("內容太長，生成唔到"); }
+  });
+
+  /* ================= password ================= */
+  function randInt(max){
+    var buf = new Uint32Array(1);
+    var limit = Math.floor(4294967296 / max) * max;
+    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return buf[0] % max;
+  }
+  function genPassword(){
+    var sets = [];
+    if ($("pwUpper").checked) sets.push("ABCDEFGHJKLMNPQRSTUVWXYZ");
+    if ($("pwLower").checked) sets.push("abcdefghijkmnpqrstuvwxyz");
+    if ($("pwDigit").checked) sets.push("23456789");
+    if ($("pwSymbol").checked) sets.push("!@#$%^&*()-_=+");
+    if (!sets.length){ toast("至少揀一類字元"); return; }
+    var len = Number($("pwLen").value);
+    var pool = sets.join("");
+    var chars = sets.map(function(s){ return s[randInt(s.length)]; });
+    while (chars.length < len) chars.push(pool[randInt(pool.length)]);
+    for (var i = chars.length - 1; i > 0; i--){
+      var j = randInt(i + 1), tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
+    }
+    var pw = chars.join("");
+    $("pwOut").textContent = pw;
+    var bits = Math.round(len * Math.log2(pool.length));
+    var pct = Math.min(100, bits / 128 * 100);
+    var label = bits < 50 ? "偏弱" : bits < 75 ? "一般" : bits < 100 ? "強" : "非常強";
+    var color = bits < 50 ? "#d94f26" : bits < 75 ? "#c99a2c" : "#2e8b57";
+    var meter = $("pwMeter");
+    meter.style.width = pct + "%"; meter.style.background = color;
+    $("pwStrength").textContent = "強度：" + label + "（約 " + bits + " bits 熵）";
+  }
+  $("pwLen").addEventListener("input", function(){ $("pwLenVal").textContent = this.value; });
+  $("pwGen").addEventListener("click", genPassword);
+  $("pwCopy").addEventListener("click", function(){
+    var pw = $("pwOut").textContent;
+    if (pw.indexOf("撳") === 0){ toast("先生成密碼"); return; }
+    copyText(pw, "已複製密碼");
+  });
+  genPassword();
+
+  /* ================= timer ================= */
+  var audioCtx = null;
+  function beep(){
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      [0, 0.28, 0.56].forEach(function(off){
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.value = 880; o.type = "sine";
+        g.gain.setValueAtTime(0.0001, audioCtx.currentTime + off);
+        g.gain.exponentialRampToValueAtTime(0.35, audioCtx.currentTime + off + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + off + 0.24);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(audioCtx.currentTime + off); o.stop(audioCtx.currentTime + off + 0.26);
+      });
+    } catch(e){}
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  }
+  function fmtClock(totalSec){
+    totalSec = Math.max(0, Math.ceil(totalSec));
+    var h = Math.floor(totalSec / 3600), m = Math.floor(totalSec % 3600 / 60), s = totalSec % 60;
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    return (h > 0 ? pad(h) + ":" : "") + pad(m) + ":" + pad(s);
+  }
+  var countTotal = 300, countLeft = 300, countEnd = 0, countTimer = null;
+  function showCount(){ $("countDisplay").textContent = fmtClock(countLeft); }
+  function stopCount(){ clearInterval(countTimer); countTimer = null; $("countToggle").textContent = "開始"; }
+  function setCount(sec){
+    stopCount(); countTotal = sec; countLeft = sec;
+    $("countDisplay").classList.remove("done"); showCount();
+  }
+  document.querySelectorAll("[data-min]").forEach(function(b){
+    b.addEventListener("click", function(){
+      $("countMin").value = b.getAttribute("data-min");
+      setCount(Number(b.getAttribute("data-min")) * 60);
+    });
+  });
+  $("countSet").addEventListener("click", function(){
+    var min = parseFloat($("countMin").value);
+    if (!(min > 0)){ toast("入一個大過 0 嘅分鐘數"); return; }
+    setCount(Math.round(min * 60));
+  });
+  $("countToggle").addEventListener("click", function(){
+    if (countTimer){ stopCount(); return; }
+    if (countLeft <= 0) countLeft = countTotal;
+    $("countDisplay").classList.remove("done");
+    countEnd = Date.now() + countLeft * 1000;
+    this.textContent = "暫停";
+    countTimer = setInterval(function(){
+      countLeft = (countEnd - Date.now()) / 1000;
+      if (countLeft <= 0){
+        countLeft = 0; showCount(); stopCount();
+        $("countDisplay").classList.add("done");
+        beep(); toast("夠鐘啦！");
+      } else showCount();
+    }, 200);
+  });
+  $("countReset").addEventListener("click", function(){ setCount(countTotal); });
+  showCount();
+
+  var stopStart = 0, stopElapsed = 0, stopTimer = null, lapCount = 0, lastLap = 0;
+  function fmtStop(ms){
+    var t = ms / 1000, m = Math.floor(t / 60), s = Math.floor(t % 60), d = Math.floor(ms % 1000 / 100);
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    return pad(m) + ":" + pad(s) + "." + d;
+  }
+  function stopNow(){ return stopElapsed + (stopTimer ? Date.now() - stopStart : 0); }
+  $("stopToggle").addEventListener("click", function(){
+    if (stopTimer){
+      stopElapsed = stopNow(); clearInterval(stopTimer); stopTimer = null;
+      this.textContent = "繼續";
+    } else {
+      stopStart = Date.now();
+      stopTimer = setInterval(function(){ $("stopDisplay").textContent = fmtStop(stopNow()); }, 100);
+      this.textContent = "暫停";
+    }
+  });
+  $("stopLap").addEventListener("click", function(){
+    var now = stopNow();
+    if (now <= 0){ toast("先開始秒錶"); return; }
+    lapCount++;
+    var li = document.createElement("li");
+    li.innerHTML = "<span>第 " + lapCount + " 圈</span><span class='mono'>+" + fmtStop(now - lastLap) + "　總 " + fmtStop(now) + "</span>";
+    $("lapList").prepend(li);
+    lastLap = now;
+  });
+  $("stopReset").addEventListener("click", function(){
+    clearInterval(stopTimer); stopTimer = null; stopElapsed = 0; lapCount = 0; lastLap = 0;
+    $("stopDisplay").textContent = "00:00.0";
+    $("stopToggle").textContent = "開始";
+    $("lapList").innerHTML = "";
+  });
+  function switchTab(count){
+    $("countPane").hidden = !count; $("stopPane").hidden = count;
+    $("tabCount").setAttribute("aria-pressed", count ? "true" : "false");
+    $("tabStop").setAttribute("aria-pressed", count ? "false" : "true");
+  }
+  $("tabCount").addEventListener("click", function(){ switchTab(true); });
+  $("tabStop").addEventListener("click", function(){ switchTab(false); });
+
+  /* ================= text ================= */
+  var textIn = $("textIn");
+  function textStats(){
+    var v = textIn.value;
+    $("stChars").textContent = v.length;
+    $("stNoSpace").textContent = v.replace(/\s/g, "").length;
+    $("stCjk").textContent = (v.match(/[㐀-鿿豈-﫿]/g) || []).length;
+    $("stWords").textContent = (v.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).length;
+    $("stLines").textContent = v === "" ? 0 : v.split(/\n/).length;
+    $("stBytes").textContent = new TextEncoder().encode(v).length;
+  }
+  textIn.addEventListener("input", textStats); textStats();
+  function b64encode(str){
+    var bytes = new TextEncoder().encode(str), bin = "";
+    bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+  function b64decode(str){
+    var bin = atob(str.replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  document.querySelectorAll("[data-op]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = textIn.value, op = b.getAttribute("data-op");
+      try {
+        if (op === "upper") v = v.toUpperCase();
+        else if (op === "lower") v = v.toLowerCase();
+        else if (op === "title") v = v.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+        else if (op === "trim") v = v.trim();
+        else if (op === "collapse") v = v.replace(/[ \t]+/g, " ");
+        else if (op === "noline") v = v.replace(/\s*\n\s*/g, " ").trim();
+        else if (op === "urlenc") v = encodeURIComponent(v);
+        else if (op === "urldec") v = decodeURIComponent(v);
+        else if (op === "b64enc") v = b64encode(v);
+        else if (op === "b64dec") v = b64decode(v);
+        textIn.value = v; textStats();
+      } catch(e){ toast("解碼唔到，請檢查內容格式"); }
+    });
+  });
+  $("textCopy").addEventListener("click", function(){
+    if (!textIn.value){ toast("未有文字"); return; }
+    copyText(textIn.value, "已複製文字");
+  });
+  $("textClear").addEventListener("click", function(){ textIn.value = ""; textStats(); textIn.focus(); });
+
+  /* ================= subnet ================= */
+  var cidrSel = $("cidrIn");
+  for (var p = 32; p >= 0; p--){
+    var opt = document.createElement("option");
+    opt.value = p; opt.textContent = "/" + p;
+    if (p === 24) opt.selected = true;
+    cidrSel.appendChild(opt);
+  }
+  function ipToStr(n){
+    return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+  }
+  function calcSubnet(){
+    var raw = $("ipIn").value.trim();
+    var parts = raw.split(".");
+    var valid = parts.length === 4 && parts.every(function(x){
+      return /^\d{1,3}$/.test(x) && Number(x) <= 255;
+    });
+    $("ipError").hidden = valid || raw === "";
+    if (!valid){
+      ["ipNetwork","ipBroadcast","ipMask","ipRange","ipHosts","ipTotal"].forEach(function(id){ $(id).textContent = "—"; });
+      return;
+    }
+    var ip = parts.reduce(function(acc, x){ return ((acc << 8) | Number(x)) >>> 0; }, 0);
+    var prefix = Number(cidrSel.value);
+    var mask = prefix === 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) >>> 0;
+    var network = (ip & mask) >>> 0;
+    var broadcast = (network | (~mask >>> 0)) >>> 0;
+    var total = Math.pow(2, 32 - prefix);
+    var usable = prefix >= 31 ? total : total - 2;
+    $("ipNetwork").textContent = ipToStr(network);
+    $("ipBroadcast").textContent = ipToStr(broadcast);
+    $("ipMask").textContent = ipToStr(mask);
+    $("ipRange").textContent = prefix >= 31
+      ? ipToStr(network) + " – " + ipToStr(broadcast)
+      : ipToStr((network + 1) >>> 0) + " – " + ipToStr((broadcast - 1) >>> 0);
+    $("ipHosts").textContent = usable.toLocaleString("en-US");
+    $("ipTotal").textContent = total.toLocaleString("en-US");
+  }
+  $("ipIn").addEventListener("input", calcSubnet);
+  cidrSel.addEventListener("change", calcSubnet);
+  calcSubnet();
+
+  /* ================= convert ================= */
+  var UNITS = {
+    length: { base:"m", units:{ "毫米 mm":0.001, "厘米 cm":0.01, "米 m":1, "公里 km":1000, "吋 inch":0.0254, "呎 ft":0.3048, "碼 yard":0.9144, "英里 mile":1609.344 } },
+    weight: { base:"g", units:{ "毫克 mg":0.001, "克 g":1, "公斤 kg":1000, "安士 oz":28.349523125, "磅 lb":453.59237, "兩（司馬兩）":37.79936375, "斤（司馬斤）":604.78982 } },
+    area:   { base:"m²", units:{ "平方厘米 cm²":0.0001, "平方米 m²":1, "平方呎 ft²":0.09290304, "坪":3.305785, "畝":666.6667, "公頃 ha":10000, "平方公里 km²":1e6 } },
+    temp:   { units:{ "攝氏 °C":"C", "華氏 °F":"F", "開爾文 K":"K" } },
+    data:   { base:"B", units:{ "位元組 B":1, "KB":1000, "MB":1e6, "GB":1e9, "TB":1e12, "KiB":1024, "MiB":1048576, "GiB":1073741824, "TiB":1099511627776 } }
+  };
+  var DEFAULTS = { length:["米 m","呎 ft"], weight:["公斤 kg","磅 lb"], area:["平方米 m²","平方呎 ft²"], temp:["攝氏 °C","華氏 °F"], data:["GB","MB"] };
+  function fillUnits(){
+    var cat = $("convCat").value;
+    var names = Object.keys(UNITS[cat].units);
+    [$("convFrom"), $("convTo")].forEach(function(sel, idx){
+      sel.innerHTML = "";
+      names.forEach(function(n){
+        var o = document.createElement("option"); o.value = n; o.textContent = n;
+        if (n === DEFAULTS[cat][idx]) o.selected = true;
+        sel.appendChild(o);
+      });
+    });
+    calcConvert();
+  }
+  function calcConvert(){
+    var cat = $("convCat").value;
+    var val = parseFloat($("convVal").value);
+    var from = $("convFrom").value, to = $("convTo").value;
+    if (isNaN(val) || !from || !to){ $("convOut").textContent = "—"; return; }
+    var result;
+    if (cat === "temp"){
+      var c = from.indexOf("°C") > -1 ? val : from.indexOf("°F") > -1 ? (val - 32) * 5 / 9 : val - 273.15;
+      result = to.indexOf("°C") > -1 ? c : to.indexOf("°F") > -1 ? c * 9 / 5 + 32 : c + 273.15;
+    } else {
+      result = val * UNITS[cat].units[from] / UNITS[cat].units[to];
+    }
+    $("convOut").textContent = fmtNum(val) + " " + from + "  =  " + fmtNum(result) + " " + to;
+  }
+  $("convCat").addEventListener("change", fillUnits);
+  ["convVal","convFrom","convTo"].forEach(function(id){
+    $(id).addEventListener("input", calcConvert);
+    $(id).addEventListener("change", calcConvert);
+  });
+  $("convSwap").addEventListener("click", function(){
+    var f = $("convFrom").value;
+    $("convFrom").value = $("convTo").value;
+    $("convTo").value = f;
+    calcConvert();
+  });
+  fillUnits();
+
+  function calcDownload(){
+    var gb = parseFloat($("dlSize").value), mbps = parseFloat($("dlSpeed").value);
+    if (!(gb > 0) || !(mbps > 0)){ $("dlOut").textContent = "入檔案大小同網速就會估算。"; return; }
+    var sec = gb * 8000 / mbps;
+    var text;
+    if (sec < 60) text = "約 " + Math.ceil(sec) + " 秒";
+    else if (sec < 3600) text = "約 " + Math.floor(sec / 60) + " 分 " + Math.round(sec % 60) + " 秒";
+    else text = "約 " + Math.floor(sec / 3600) + " 小時 " + Math.round(sec % 3600 / 60) + " 分鐘";
+    $("dlOut").textContent = "下載 " + fmtNum(gb) + " GB @ " + fmtNum(mbps) + " Mbps（約 " +
+      fmtNum(mbps / 8) + " MB/s）：理論最快" + text + "，實際會受伺服器同 Wi-Fi 影響。";
+  }
+  $("dlSize").addEventListener("input", calcDownload);
+  $("dlSpeed").addEventListener("input", calcDownload);
+  calcDownload();
+
+  /* ================= date ================= */
+  function parseDate(v){
+    if (!v) return null;
+    var p = v.split("-").map(Number);
+    return Date.UTC(p[0], p[1] - 1, p[2]);
+  }
+  function fmtDateUTC(ms){
+    var d = new Date(ms);
+    var wk = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"][d.getUTCDay()];
+    return d.getUTCFullYear() + " 年 " + (d.getUTCMonth() + 1) + " 月 " + d.getUTCDate() + " 日（" + wk + "）";
+  }
+  function calcDate(){
+    var a = parseDate($("dateA").value), b = parseDate($("dateB").value);
+    if (a !== null && b !== null){
+      var diff = Math.round((b - a) / 86400000);
+      var abs = Math.abs(diff);
+      $("dateDiff").textContent = abs.toLocaleString("en-US") + " 日" + (diff < 0 ? "（結束早過開始）" : "");
+      $("dateWeeks").textContent = Math.floor(abs / 7) + " 星期 " + (abs % 7) + " 日";
+      var lo = Math.min(a, b), hi = Math.max(a, b), work = 0;
+      for (var t = lo; t < hi; t += 86400000){
+        var day = new Date(t).getUTCDay();
+        if (day !== 0 && day !== 6) work++;
+      }
+      $("dateWork").textContent = work.toLocaleString("en-US") + " 日";
+    }
+    var n = parseInt($("dateAddN").value, 10);
+    $("dateAddOut").textContent = (a !== null && !isNaN(n)) ? fmtDateUTC(a + n * 86400000) : "—";
+  }
+  (function initDates(){
+    var p = hkParts();
+    var today = p.year + "-" + p.month + "-" + p.day;
+    var in30 = new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day)) + 30 * 86400000);
+    function iso(d){
+      function pad(x){ return (x < 10 ? "0" : "") + x; }
+      return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+    }
+    $("dateA").value = today;
+    $("dateB").value = iso(in30);
+  })();
+  ["dateA","dateB","dateAddN"].forEach(function(id){ $(id).addEventListener("input", calcDate); });
+  calcDate();
+
+  /* ================= random ================= */
+  var picking = false;
+  $("pickBtn").addEventListener("click", function(){
+    if (picking) return;
+    var options = $("pickIn").value.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (!options.length){ toast("先入至少一個選項"); return; }
+    picking = true;
+    var steps = 0, totalSteps = 14;
+    var iv = setInterval(function(){
+      $("pickResult").textContent = options[randInt(options.length)];
+      steps++;
+      if (steps >= totalSteps){
+        clearInterval(iv); picking = false;
+        var final = options[randInt(options.length)];
+        $("pickResult").textContent = final;
+        toast("就揀「" + final + "」啦");
+      }
+    }, 80);
+  });
+  $("diceBtn").addEventListener("click", function(){
+    var rolls = 0;
+    var iv = setInterval(function(){
+      $("die1").textContent = randInt(6) + 1;
+      $("die2").textContent = randInt(6) + 1;
+      if (++rolls >= 8){
+        clearInterval(iv);
+        var a = Number($("die1").textContent), b = Number($("die2").textContent);
+        $("diceSum").textContent = a + " + " + b + " = " + (a + b);
+      }
+    }, 70);
+  });
+
+  /* ================= color ================= */
+  var PRESETS = ["#d94f26","#14707a","#2e8b57","#c99a2c","#7a4a72","#2f5fb3","#e56399","#1c2a24","#f2ede4","#8a5a2b"];
+  var sw = $("swatches");
+  PRESETS.forEach(function(hex){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "swatch"; b.style.background = hex;
+    b.setAttribute("aria-label", "顏色 " + hex);
+    b.addEventListener("click", function(){ setColor(hex); });
+    sw.appendChild(b);
+  });
+  function hexToRgb(hex){
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+    if (!m) return null;
+    var n = parseInt(m[1], 16);
+    return { r:(n >> 16) & 255, g:(n >> 8) & 255, b:n & 255 };
+  }
+  function rgbToHsl(r, g, b){
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min){
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h:Math.round(h), s:Math.round(s * 100), l:Math.round(l * 100) };
+  }
+  function luminance(r, g, b){
+    function f(c){ c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  var currentColor = { hex:"#D94F26", rgb:"rgb(217, 79, 38)", hsl:"hsl(14, 69%, 50%)" };
+  function setColor(hex){
+    var rgb = hexToRgb(hex);
+    if (!rgb) return;
+    var norm = "#" + [rgb.r, rgb.g, rgb.b].map(function(x){
+      return (x < 16 ? "0" : "") + x.toString(16);
+    }).join("").toUpperCase();
+    var hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+    currentColor = {
+      hex: norm,
+      rgb: "rgb(" + rgb.r + ", " + rgb.g + ", " + rgb.b + ")",
+      hsl: "hsl(" + hsl.h + ", " + hsl.s + "%, " + hsl.l + "%)"
+    };
+    $("colorPick").value = norm;
+    $("colorHex").value = norm;
+    $("cHex").textContent = norm;
+    $("cRgb").textContent = currentColor.rgb;
+    $("cHsl").textContent = currentColor.hsl;
+    $("colorPreview").style.background = norm;
+    $("sampleDark").style.color = "#111111";
+    $("sampleLight").style.color = "#ffffff";
+    var L = luminance(rgb.r, rgb.g, rgb.b);
+    var vsBlack = (L + 0.05) / 0.05, vsWhite = 1.05 / (L + 0.05);
+    $("contrastHint").textContent =
+      "對比度：黑字 " + vsBlack.toFixed(2) + " : 1 · 白字 " + vsWhite.toFixed(2) + " : 1 — " +
+      (vsBlack >= vsWhite ? "呢隻色襯黑字清楚啲。" : "呢隻色襯白字清楚啲。");
+  }
+  $("colorPick").addEventListener("input", function(){ setColor(this.value); });
+  $("colorHex").addEventListener("input", function(){
+    if (hexToRgb(this.value)) setColor(this.value);
+  });
+  document.querySelectorAll("[data-copy-color]").forEach(function(b){
+    b.addEventListener("click", function(){
+      copyText(currentColor[b.getAttribute("data-copy-color")], "已複製顏色值");
+    });
+  });
+  setColor("#d94f26");
+})();
+</script>
+</body>
+</html>
