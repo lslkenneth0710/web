@@ -98,6 +98,7 @@ section{padding-top:44px}
 .card::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:5px;border-radius:0 4px 4px 0;background:var(--orange)}
 .card.tech::before{background:var(--navy)}
 .card.travel::before{background:var(--green)}
+.card.media::before{background:#7c4dff}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-h)}
 .card .tag{align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:2px;padding:3px 12px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
 .card h3{margin:14px 0 8px;font-size:1.3rem;line-height:1.4}
@@ -204,8 +205,8 @@ footer .f-links a:hover{color:var(--green)}
 
 <div class="stats" aria-label="網站統計">
   <div class="stats-in">
-    <div class="stat"><b>3</b><span>探索範疇</span></div>
-    <div class="stat"><b>6</b><span>精選頁面</span></div>
+    <div class="stat"><b>4</b><span>探索範疇</span></div>
+    <div class="stat"><b>10</b><span>精選頁面</span></div>
     <div class="stat"><b>150</b><span>菜式輪換</span></div>
     <div class="stat"><b>2001</b><span>探索起點</span></div>
   </div>
@@ -222,6 +223,7 @@ footer .f-links a:hover{color:var(--green)}
     <button class="chip" type="button" data-filter="tech">科技</button>
     <button class="chip" type="button" data-filter="travel">旅遊</button>
     <button class="chip" type="button" data-filter="food">美食</button>
+    <button class="chip" type="button" data-filter="media">影音</button>
     <button class="chip" type="button" data-filter="fav">我的收藏</button>
   </div>
 </div>
@@ -330,6 +332,56 @@ footer .f-links a:hover{color:var(--green)}
     </div>
   </section>
 
+
+  <section id="media" aria-labelledby="mediaH">
+    <div class="sec-head">
+      <div><h2 id="mediaH">影音天地</h2><span class="en">Media</span></div>
+    </div>
+    <p class="sec-sub">短劇、影片、音樂同相片，慢慢睇。</p>
+    <div class="grid">
+      <article class="card media" data-cat="media" data-id="yt-drama" data-search="影音 影片 音樂 相片 YouTube短劇搜尋 短劇">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">短劇</span>
+        <h3>YouTube短劇搜尋</h3>
+        <p>AI生成短劇同真人拍攝短劇分開揀，另有科技、美食、旅遊、電影、遊戲分類，近兩星期至近半年新片。</p>
+        <div class="card-foot">
+          <a class="go" href="#media">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏YouTube短劇搜尋" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+      <article class="card media" data-cat="media" data-id="public-share" data-search="影音 影片 音樂 相片 公開資料分享 分享">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">分享</span>
+        <h3>公開資料分享</h3>
+        <p>影片、音樂、檔案分區上傳管理同分享，逐項開關分享連結。</p>
+        <div class="card-foot">
+          <a class="go" href="#media">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏公開資料分享" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+      <article class="card media" data-cat="media" data-id="beach-photo" data-search="影音 影片 音樂 相片 海灘合照 相片">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">相片</span>
+        <h3>海灘合照</h3>
+        <p>「三月」「四月」「五月」同大佬夏日海灘合照，真人化同動漫化各十個動作，逐張下載。</p>
+        <div class="card-foot">
+          <a class="go" href="#media">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏海灘合照" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+      <article class="card media" data-cat="media" data-id="desktop-sanyue" data-search="影音 影片 音樂 相片 「三月」桌面版 桌面">
+        <span class="pin-badge">已收藏</span>
+        <span class="tag">桌面</span>
+        <h3>「三月」桌面版</h3>
+        <p>透明桌面寵物企喺 Windows 桌面陪你，對話氣泡連傾偈。</p>
+        <div class="card-foot">
+          <a class="go" href="#media">入去探索 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <button class="pin" type="button" aria-label="收藏「三月」桌面版" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7Z"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <p class="empty" id="emptyMsg">搵唔到相關內容，試下其他關鍵字，或者清除篩選。</p>
 </main>
 
@@ -340,6 +392,7 @@ footer .f-links a:hover{color:var(--green)}
     <a href="#tech">科技焦點</a>
     <a href="#travel">旅遊足跡</a>
     <a href="#food">美食饗宴</a>
+    <a href="#media">影音天地</a>
     <a href="https://muse.ai/s/mei-ri-san-song-yi-tang-xmz72xixr09xsxi2/j11p7zL0nknpNwRFfN9BY2cZ95CyZwQ7JpxCC6h4J2I" target="_blank" rel="noopener noreferrer">每日三餸一湯</a>
     <a href="https://muse.ai/s/mei-shi-xiang-yan-xaxm72xjxz8rxz0xw/j3Hz3SmquJNssAZ1vNdIlLE0ZCB6rkNRiSQXNNCVUGQ" target="_blank" rel="noopener noreferrer">美食饗宴</a>
   </div>
